@@ -214,7 +214,7 @@ const uploadIcon = computed<string>(() =>
 
 const coordsZaehlstelle = computed<LatLng>(() => {
   const punkt = zaehlung.value.zaehlstellePunkt;
-  if (punkt?.lat != null && punkt.lon != null) {
+  if (!isNil(punkt) && !isNil(punkt.lat) && !isNil(punkt.lon)) {
     return new LatLng(punkt.lat, punkt.lon);
   } else {
     return DefaultObjectCreator.createCenterOfMunichLatLng();
@@ -223,7 +223,7 @@ const coordsZaehlstelle = computed<LatLng>(() => {
 
 const coordsZaehlung = computed<LatLng>(() => {
   const punkt = zaehlung.value.punkt;
-  if (punkt?.lat != null && punkt.lon != null) {
+  if (!isNil(punkt) && !isNil(punkt.lat) && !isNil(punkt.lon)) {
     return new LatLng(punkt.lat, punkt.lon);
   } else {
     return coordsZaehlstelle.value;

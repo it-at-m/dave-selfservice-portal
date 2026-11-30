@@ -313,7 +313,7 @@ const hasUploadedData = computed<boolean>(() => {
 });
 
 function createLatLng(punkt: GeoPoint | undefined): LatLng | undefined {
-  if (punkt?.lat != null && punkt.lon != null) {
+  if (!isNil(punkt) && !isNil(punkt.lat) && !isNil(punkt.lon)) {
     return new LatLng(punkt.lat, punkt.lon);
   }
   return undefined;

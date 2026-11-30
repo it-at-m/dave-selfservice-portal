@@ -8,7 +8,7 @@ import type {
 } from "@/api/client";
 import type { StartUhrzeitEndeUhrzeit } from "@/types/common/StartUhrzeitEndeUhrzeit";
 
-import { parseInt } from "lodash";
+import { isNil, parseInt } from "lodash";
 
 import { Zaehlart } from "@/api/client";
 import { useKnotenarmFileStore } from "@/store/KnotenarmFileStore";
@@ -165,9 +165,9 @@ export function useCsvToZeitintervallTransformationUtils() {
     // Zeitintervalle in bereits vorhandene Längsverkehre einsortieren
     zaehlung.laengsverkehr?.forEach((lv: ExternalLaengsverkehrDTO) => {
       if (
-        lv.knotenarm == null ||
-        lv.richtung == null ||
-        lv.strassenseite == null
+        isNil(lv.knotenarm) ||
+        isNil(lv.richtung) ||
+        isNil(lv.strassenseite)
       ) {
         return;
       }
@@ -296,7 +296,7 @@ export function useCsvToZeitintervallTransformationUtils() {
     // Zeitintervalle in bereits vorhandenen Verkehrsbeziehungen einsortieren
     zaehlung.verkehrsbeziehungen?.forEach(
       (vz: ExternalVerkehrsbeziehungDTO) => {
-        if (vz.von == null || vz.nach == null || vz.strassenseite == null) {
+        if (isNil(vz.von) || isNil(vz.nach) || isNil(vz.strassenseite)) {
           return;
         }
         if (
@@ -407,7 +407,7 @@ export function useCsvToZeitintervallTransformationUtils() {
 
     // Zeitintervalle in bereits vorhandene Querungsverkehre einsortieren
     zaehlung.querungsverkehr?.forEach((qu: ExternalQuerungsverkehrDTO) => {
-      if (qu.knotenarm == null || qu.richtung == null) {
+      if (isNil(qu.knotenarm) || isNil(qu.richtung)) {
         return;
       }
       if (zeitintervalleProRichtungProKnotenarm.has(qu.knotenarm.toString())) {

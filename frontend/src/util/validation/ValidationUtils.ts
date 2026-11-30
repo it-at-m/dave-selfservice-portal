@@ -289,7 +289,7 @@ export function useValidationUtils() {
     csvDataWithoutHeader: Array<string>,
     zaehldauer: string | undefined
   ): string {
-    if (zaehldauer != Zaehldauer.Sonstige) {
+    if (zaehldauer !== Zaehldauer.Sonstige) {
       const startIntervallnummerEndeIntervallnummer = toArray(
         zaehldauerIntervallnummern.get(zaehldauer ?? "")
       );
@@ -344,7 +344,7 @@ export function useValidationUtils() {
     csvDataWithoutHeader: Array<string>,
     zaehldauer: string | undefined
   ): string {
-    if (zaehldauer != Zaehldauer.Sonstige) {
+    if (zaehldauer !== Zaehldauer.Sonstige) {
       const startIntervallnummerEndeIntervallnummer = toArray(
         zaehldauerIntervallnummern.get(zaehldauer ?? "")
       );
