@@ -1,7 +1,7 @@
 import type {
-  ExternalLaengsverkehrDTO,
-  ExternalQuerungsverkehrDTO,
-  ExternalVerkehrsbeziehungDTO,
+  ExternalLaengsverkehrDto,
+  ExternalQuerungsverkehrDto,
+  ExternalVerkehrsbeziehungDto,
 } from "@/api/client";
 
 import { beforeEach, describe, expect, it } from "vitest";
@@ -122,8 +122,8 @@ describe("FussverkehrValidationUtils", () => {
       const armNummer = 1;
       const csvDataWithoutHeader = ["0;2;N;", "1;3;S;"];
       const verkehrsbeziehungen = [
-        { von: 1, nach: 2, strassenseite: "N" } as ExternalVerkehrsbeziehungDTO,
-        { von: 1, nach: 3, strassenseite: "S" } as ExternalVerkehrsbeziehungDTO,
+        { von: 1, nach: 2, strassenseite: "N" } as ExternalVerkehrsbeziehungDto,
+        { von: 1, nach: 3, strassenseite: "S" } as ExternalVerkehrsbeziehungDto,
       ];
       expect(
         utils.validateRequiredNachAndStrassenseiteIntervallsForQjsAreExistent(
@@ -138,8 +138,8 @@ describe("FussverkehrValidationUtils", () => {
       const armNummer = 1;
       const csvDataWithoutHeader = ["0;2;N;"]; // missing 3 S
       const verkehrsbeziehungen = [
-        { von: 1, nach: 2, strassenseite: "N" } as ExternalVerkehrsbeziehungDTO,
-        { von: 1, nach: 3, strassenseite: "S" } as ExternalVerkehrsbeziehungDTO,
+        { von: 1, nach: 2, strassenseite: "N" } as ExternalVerkehrsbeziehungDto,
+        { von: 1, nach: 3, strassenseite: "S" } as ExternalVerkehrsbeziehungDto,
       ];
       const res =
         utils.validateRequiredNachAndStrassenseiteIntervallsForQjsAreExistent(
@@ -160,8 +160,8 @@ describe("FussverkehrValidationUtils", () => {
       const armNummer = 1;
       const csvDataWithoutHeader = ["0;2;N;", "1;3;S;"];
       const verkehrsbeziehungen = [
-        { von: 1, nach: 2, strassenseite: "N" } as ExternalVerkehrsbeziehungDTO,
-        { von: 1, nach: 3, strassenseite: "S" } as ExternalVerkehrsbeziehungDTO,
+        { von: 1, nach: 2, strassenseite: "N" } as ExternalVerkehrsbeziehungDto,
+        { von: 1, nach: 3, strassenseite: "S" } as ExternalVerkehrsbeziehungDto,
       ];
       expect(
         utils.validateNonRequiredNachAndStrassenseiteIntervallsForQjsAreExistent(
@@ -176,8 +176,8 @@ describe("FussverkehrValidationUtils", () => {
       const armNummer = 1;
       const csvDataWithoutHeader = ["0;2;N;", "1;99;X;"];
       const verkehrsbeziehungen = [
-        { von: 1, nach: 2, strassenseite: "N" } as ExternalVerkehrsbeziehungDTO,
-        { von: 1, nach: 3, strassenseite: "S" } as ExternalVerkehrsbeziehungDTO,
+        { von: 1, nach: 2, strassenseite: "N" } as ExternalVerkehrsbeziehungDto,
+        { von: 1, nach: 3, strassenseite: "S" } as ExternalVerkehrsbeziehungDto,
       ];
       const res =
         utils.validateNonRequiredNachAndStrassenseiteIntervallsForQjsAreExistent(
@@ -202,12 +202,12 @@ describe("FussverkehrValidationUtils", () => {
           knotenarm: 1,
           strassenseite: "N",
           richtung: "EIN",
-        } as ExternalLaengsverkehrDTO,
+        } as ExternalLaengsverkehrDto,
         {
           knotenarm: 1,
           strassenseite: "S",
           richtung: "AUS",
-        } as ExternalLaengsverkehrDTO,
+        } as ExternalLaengsverkehrDto,
       ];
       expect(
         utils.validateRequiredStrassenseiteAndRichtungIntervallsForFjsAreExistent(
@@ -226,12 +226,12 @@ describe("FussverkehrValidationUtils", () => {
           knotenarm: 1,
           strassenseite: "N",
           richtung: "EIN",
-        } as ExternalLaengsverkehrDTO,
+        } as ExternalLaengsverkehrDto,
         {
           knotenarm: 1,
           strassenseite: "S",
           richtung: "AUS",
-        } as ExternalLaengsverkehrDTO,
+        } as ExternalLaengsverkehrDto,
       ];
       const res =
         utils.validateRequiredStrassenseiteAndRichtungIntervallsForFjsAreExistent(
@@ -256,12 +256,12 @@ describe("FussverkehrValidationUtils", () => {
           knotenarm: 1,
           strassenseite: "N",
           richtung: "EIN",
-        } as ExternalLaengsverkehrDTO,
+        } as ExternalLaengsverkehrDto,
         {
           knotenarm: 1,
           strassenseite: "S",
           richtung: "AUS",
-        } as ExternalLaengsverkehrDTO,
+        } as ExternalLaengsverkehrDto,
       ];
       expect(
         utils.validateNonRequiredStrassenseiteAndRichtungIntervallsForFjsAreExistent(
@@ -280,12 +280,12 @@ describe("FussverkehrValidationUtils", () => {
           knotenarm: 1,
           strassenseite: "N",
           richtung: "EIN",
-        } as ExternalLaengsverkehrDTO,
+        } as ExternalLaengsverkehrDto,
         {
           knotenarm: 1,
           strassenseite: "S",
           richtung: "AUS",
-        } as ExternalLaengsverkehrDTO,
+        } as ExternalLaengsverkehrDto,
       ];
       const res =
         utils.validateNonRequiredStrassenseiteAndRichtungIntervallsForFjsAreExistent(
@@ -306,8 +306,8 @@ describe("FussverkehrValidationUtils", () => {
       const armNummer = 1;
       const csvDataWithoutHeader = ["0;;;W", "1;;;O"];
       const querungsverkehre = [
-        { knotenarm: 1, richtung: "O" } as ExternalQuerungsverkehrDTO,
-        { knotenarm: 1, richtung: "W" } as ExternalQuerungsverkehrDTO,
+        { knotenarm: 1, richtung: "O" } as ExternalQuerungsverkehrDto,
+        { knotenarm: 1, richtung: "W" } as ExternalQuerungsverkehrDto,
       ];
       expect(
         utils.validateRequiredRichtungIntervallsForQuAreExistent(
@@ -322,8 +322,8 @@ describe("FussverkehrValidationUtils", () => {
       const armNummer = 1;
       const csvDataWithoutHeader = ["0;;;O"]; // missing AUS
       const querungsverkehre = [
-        { knotenarm: 1, richtung: "O" } as ExternalQuerungsverkehrDTO,
-        { knotenarm: 1, richtung: "W" } as ExternalQuerungsverkehrDTO,
+        { knotenarm: 1, richtung: "O" } as ExternalQuerungsverkehrDto,
+        { knotenarm: 1, richtung: "W" } as ExternalQuerungsverkehrDto,
       ];
       const res = utils.validateRequiredRichtungIntervallsForQuAreExistent(
         armNummer,
@@ -341,8 +341,8 @@ describe("FussverkehrValidationUtils", () => {
       const armNummer = 1;
       const csvDataWithoutHeader = ["0;;;W", "1;;;O"];
       const querungsverkehre = [
-        { knotenarm: 1, richtung: "O" } as ExternalQuerungsverkehrDTO,
-        { knotenarm: 1, richtung: "W" } as ExternalQuerungsverkehrDTO,
+        { knotenarm: 1, richtung: "O" } as ExternalQuerungsverkehrDto,
+        { knotenarm: 1, richtung: "W" } as ExternalQuerungsverkehrDto,
       ];
       expect(
         utils.validateNonRequiredRichtungIntervallsForQuAreExistent(
@@ -357,8 +357,8 @@ describe("FussverkehrValidationUtils", () => {
       const armNummer = 1;
       const csvDataWithoutHeader = ["0;;;W", "1;;;X"];
       const querungsverkehre = [
-        { knotenarm: 1, richtung: "O" } as ExternalQuerungsverkehrDTO,
-        { knotenarm: 1, richtung: "W" } as ExternalQuerungsverkehrDTO,
+        { knotenarm: 1, richtung: "O" } as ExternalQuerungsverkehrDto,
+        { knotenarm: 1, richtung: "W" } as ExternalQuerungsverkehrDto,
       ];
       const res = utils.validateNonRequiredRichtungIntervallsForQuAreExistent(
         armNummer,

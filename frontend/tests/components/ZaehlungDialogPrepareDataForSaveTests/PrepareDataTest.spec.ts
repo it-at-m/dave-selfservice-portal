@@ -1,10 +1,10 @@
-import type { Himmelsrichtung, ZeitintervallDTO } from "@/api/client";
+import type { Himmelsrichtung, ZeitintervallDto } from "@/api/client";
 
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import {
-  ExternalZaehlungDTOFromJSON,
+  ExternalZaehlungDtoFromJSON,
   Quelle,
   Status,
   Wetter,
@@ -45,7 +45,7 @@ describe("prepareForSaveZaehlung", () => {
       "5;1;;;5;5;5;5;5;5;5",
       "6;1;;;6;6;6;6;6;6;6",
     ]);
-    const zaehlung = ExternalZaehlungDTOFromJSON({
+    const zaehlung = ExternalZaehlungDtoFromJSON({
       id: "1",
       entityVersion: 0,
       createdTime: "0",
@@ -152,7 +152,7 @@ describe("prepareForSaveZaehlung", () => {
     expect(zaehlung.verkehrsbeziehungen).toBeDefined();
     expect(zaehlung.verkehrsbeziehungen?.length).toBe(2);
 
-    const expectedTimeIntervals1: ZeitintervallDTO[] = [
+    const expectedTimeIntervals1: ZeitintervallDto[] = [
       {
         startUhrzeit: "00:00",
         endeUhrzeit: "00:15",
@@ -221,7 +221,7 @@ describe("prepareForSaveZaehlung", () => {
       },
     ];
 
-    const expectedTimeIntervals2: ZeitintervallDTO[] = [
+    const expectedTimeIntervals2: ZeitintervallDto[] = [
       {
         startUhrzeit: "00:00",
         endeUhrzeit: "00:15",

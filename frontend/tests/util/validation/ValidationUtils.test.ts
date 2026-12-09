@@ -720,7 +720,7 @@ describe("ValidationUtils -> validateIsColumnValueEmpty", () => {
 describe("ValidationUtils -> getRelevantKnotenarmeForFileUpload", () => {
   test("returns only Knotenarme with outgoing traffic for every counting type", () => {
     const createZaehlung = () => {
-      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
       zaehlung.knotenarme = [
         { nummer: 1, filename: "one.csv" },
         { nummer: 2, filename: "two.csv" },
@@ -774,7 +774,7 @@ describe("ValidationUtils -> getRelevantKnotenarmeForFileUpload", () => {
 
 describe("ValidationUtils -> validateKnotenarmWithoutFile", () => {
   test("returns true only when a relevant Knotenarm has no filename", () => {
-    const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+    const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
     zaehlung.zaehlart = Zaehlart.Qu;
     zaehlung.querungsverkehr = [
       { knotenarm: 1 },

@@ -1,4 +1,4 @@
-import type { ChatMessageDTO } from "@/api/client";
+import type { ChatMessageDto } from "@/api/client";
 
 import { ChatMessageControllerApi } from "@/api/client";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -11,16 +11,16 @@ export default class ChatMessageService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static save(data: ChatMessageDTO): Promise<ChatMessageDTO> {
+  static save(data: ChatMessageDto): Promise<ChatMessageDto> {
     return handleOpenApiError(
       this.API.saveChatMessage({
-        chatMessageDTO: data,
+        chatMessageDto: data,
       }).then((response) => response),
       "Beim Speichern der ChatMessage ist ein Fehler aufgetreten. Bitte Daten kontrollieren."
     );
   }
 
-  static getAllByZaehlungId(id: string): Promise<Array<ChatMessageDTO>> {
+  static getAllByZaehlungId(id: string): Promise<Array<ChatMessageDto>> {
     return handleOpenApiError(
       this.API.getAllChatMessagesByZaehlungId({
         zaehlungId: id,

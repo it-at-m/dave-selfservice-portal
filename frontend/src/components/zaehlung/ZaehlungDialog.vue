@@ -40,7 +40,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ExternalZaehlungDTO } from "@/api/client";
+import type { ExternalZaehlungDto } from "@/api/client";
 
 import { computed, watch } from "vue";
 import { useDisplay } from "vuetify";
@@ -67,7 +67,7 @@ const emits = defineEmits<{
   (e: "close-dialog"): void;
 }>();
 
-const zaehlung = defineModel<ExternalZaehlungDTO>({
+const zaehlung = defineModel<ExternalZaehlungDto>({
   required: true,
 });
 

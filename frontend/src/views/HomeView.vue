@@ -60,7 +60,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ExternalZaehlungDTO } from "@/api/client";
+import type { ExternalZaehlungDto } from "@/api/client";
 import type ZaehlungCardObject from "@/domain/ZaehlungCardObject";
 
 import { cloneDeep, isEmpty } from "lodash";
@@ -81,8 +81,8 @@ const showZaehlungDialog = ref<boolean>(false);
 
 const showChatDialog = ref<boolean>(false);
 
-const zaehlung = ref<ExternalZaehlungDTO>(
-  DefaultObjectCreator.createDefaultZaehlungDTO()
+const zaehlung = ref<ExternalZaehlungDto>(
+  DefaultObjectCreator.createDefaultZaehlungDto()
 );
 
 const daveUtils = useDaveUtils();
@@ -103,8 +103,8 @@ const contentHeight = computed(() => {
 function loadZaehlungen(): void {
   zaehlungCards.value = [];
   ZaehlungService.getAllRelevantZaehlungen()
-    .then((zaehlungen: Array<ExternalZaehlungDTO>) => {
-      zaehlungen.forEach((zaehlung: ExternalZaehlungDTO) => {
+    .then((zaehlungen: Array<ExternalZaehlungDto>) => {
+      zaehlungen.forEach((zaehlung: ExternalZaehlungDto) => {
         zaehlungCards.value.push({ zaehlung: zaehlung });
       });
       zaehlungCards.value.sort(ZaehlungCardObjectComparator.sortByDatumDesc);
@@ -121,12 +121,12 @@ function closeZaehlungDialog() {
   showZaehlungDialog.value = false;
 }
 
-function openZaehlungDialog(zaehlungToEdit: ExternalZaehlungDTO) {
+function openZaehlungDialog(zaehlungToEdit: ExternalZaehlungDto) {
   zaehlung.value = cloneDeep(zaehlungToEdit);
   showZaehlungDialog.value = true;
 }
 
-function openChatDialog(zaehlungToChat: ExternalZaehlungDTO) {
+function openChatDialog(zaehlungToChat: ExternalZaehlungDto) {
   zaehlung.value = cloneDeep(zaehlungToChat);
   showChatDialog.value = true;
 }

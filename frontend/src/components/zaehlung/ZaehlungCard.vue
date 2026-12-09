@@ -186,10 +186,10 @@
 
 <script setup lang="ts">
 import type {
-  ExternalKnotenarmDTO,
-  ExternalZaehlungDTO,
+  ExternalKnotenarmDto,
+  ExternalZaehlungDto,
   GeoPoint,
-  UpdateStatusDTO,
+  UpdateStatusDto,
 } from "@/api/client";
 
 import { LatLng } from "leaflet";
@@ -216,15 +216,15 @@ import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 import KnotenarmComparator from "@/util/KnotenarmComparator";
 import { useValidationUtils } from "@/util/validation/ValidationUtils";
 
-const zaehlung = defineModel<ExternalZaehlungDTO>({
+const zaehlung = defineModel<ExternalZaehlungDto>({
   required: true,
 });
 
 const emits = defineEmits<{
   (e: "saved"): void;
   (e: "cancel"): void;
-  (e: "openZaehlungDialog", zaehlung: ExternalZaehlungDTO): void;
-  (e: "openChatDialog", zaehlung: ExternalZaehlungDTO): void;
+  (e: "openZaehlungDialog", zaehlung: ExternalZaehlungDto): void;
+  (e: "openChatDialog", zaehlung: ExternalZaehlungDto): void;
 }>();
 
 const ICON_COLOR = "black";
@@ -295,7 +295,7 @@ const showButtonAbschliessen = computed<boolean>(() => {
 });
 
 // Liefert nur die Knotenarme zurueck, die ausgehenden Verkehr haben
-const knotenarmeWithOutgoingTraffic = computed<Array<ExternalKnotenarmDTO>>(
+const knotenarmeWithOutgoingTraffic = computed<Array<ExternalKnotenarmDto>>(
   () => {
     return validationUtils.getRelevantKnotenarmeForFileUpload(zaehlung.value);
   }
@@ -304,7 +304,7 @@ const knotenarmeWithOutgoingTraffic = computed<Array<ExternalKnotenarmDTO>>(
 const hasUploadedData = computed<boolean>(() => {
   // Jeder Knotenarm mit ausgehendem Verkehr braucht eine Datei mit den Zaehldaten
   return isEmpty(
-    knotenarmeWithOutgoingTraffic.value.filter((arm: ExternalKnotenarmDTO) => {
+    knotenarmeWithOutgoingTraffic.value.filter((arm: ExternalKnotenarmDto) => {
       return (
         !isNil(arm) && (isNil(arm.filename) || isEmpty(arm.filename.trim()))
       );
@@ -323,7 +323,7 @@ function zaehlungAbschliessen(): void {
   loading.value = true;
   // Wenn alle Knotenarme einen Filename beinhalten, darf man diesen Button drücken
   if (hasUploadedData.value) {
-    const updateZaehlung: UpdateStatusDTO = {} as UpdateStatusDTO;
+    const updateZaehlung: UpdateStatusDto = {} as UpdateStatusDto;
     updateZaehlung.zaehlungId = zaehlung.value.id;
     updateZaehlung.status = Status.Accomplished;
     ZaehlungService.updateStatus(updateZaehlung)
@@ -345,7 +345,7 @@ function zaehlungAbschliessen(): void {
 function zaehlungKorrigieren(): void {
   loading.value = true;
   if (hasUploadedData.value) {
-    const updateZaehlung: UpdateStatusDTO = {} as UpdateStatusDTO;
+    const updateZaehlung: UpdateStatusDto = {} as UpdateStatusDto;
     updateZaehlung.zaehlungId = zaehlung.value.id;
     updateZaehlung.status = Status.Accomplished;
     ZaehlungService.updateStatus(updateZaehlung)

@@ -8,7 +8,7 @@ describe("ZaehlungService", () => {
     vi.unstubAllGlobals();
   });
 
-  it("loads and saves generated DTOs with calendar dates and nested counting data", async () => {
+  it("loads and saves generated Dtos with calendar dates and nested counting data", async () => {
     const json = {
       id: "zaehlung-1",
       datum: "2026-03-10",

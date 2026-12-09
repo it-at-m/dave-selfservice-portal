@@ -1,4 +1,4 @@
-import type { ExternalZaehlungDTO } from "@/api/client";
+import type { ExternalZaehlungDto } from "@/api/client";
 
 import { describe, expect, it } from "vitest";
 
@@ -7,8 +7,8 @@ import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 import ZaehlungCardObjectComparator from "@/util/ZaehlungCardObjectComparator";
 
 function card(datum: Date, zaehlart: Zaehlart) {
-  const zaehlung: ExternalZaehlungDTO = {
-    ...DefaultObjectCreator.createDefaultZaehlungDTO(),
+  const zaehlung: ExternalZaehlungDto = {
+    ...DefaultObjectCreator.createDefaultZaehlungDto(),
     datum,
     zaehlart,
   };

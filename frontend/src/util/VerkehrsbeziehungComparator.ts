@@ -1,7 +1,7 @@
 import type {
-  ExternalLaengsverkehrDTO,
-  ExternalQuerungsverkehrDTO,
-  ExternalVerkehrsbeziehungDTO,
+  ExternalLaengsverkehrDto,
+  ExternalQuerungsverkehrDto,
+  ExternalVerkehrsbeziehungDto,
 } from "@/api/client";
 
 export default class VerkehrsbeziehungComparator {
@@ -12,21 +12,21 @@ export default class VerkehrsbeziehungComparator {
    * @param b
    */
   public static sortByVonAndNach(
-    a: ExternalVerkehrsbeziehungDTO,
-    b: ExternalVerkehrsbeziehungDTO
+    a: ExternalVerkehrsbeziehungDto,
+    b: ExternalVerkehrsbeziehungDto
   ): number {
     return (a.von ?? 0) - (b.von ?? 0) || (a.nach ?? 0) - (b.nach ?? 0);
   }
 
   /**
-   * Sortiert eine Liste von ExternalQuerungsverkehrDTO und ExternalLaengsverkehrDTO nach der Knotenarmnummer
+   * Sortiert eine Liste von ExternalQuerungsverkehrDto und ExternalLaengsverkehrDto nach der Knotenarmnummer
    *
    * @param a
    * @param b
    */
   public static sortLaengsUndQuerungByNumber(
-    a: ExternalLaengsverkehrDTO | ExternalQuerungsverkehrDTO,
-    b: ExternalLaengsverkehrDTO | ExternalQuerungsverkehrDTO
+    a: ExternalLaengsverkehrDto | ExternalQuerungsverkehrDto,
+    b: ExternalLaengsverkehrDto | ExternalQuerungsverkehrDto
   ): number {
     return (a.knotenarm ?? 0) - (b.knotenarm ?? 0);
   }

@@ -168,7 +168,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ChatMessageDTO, ExternalZaehlungDTO } from "@/api/client";
+import type { ChatMessageDto, ExternalZaehlungDto } from "@/api/client";
 
 import { isEmpty, isNil } from "lodash";
 import { computed, ref, watch } from "vue";
@@ -185,7 +185,7 @@ interface Props {
 }
 const props = defineProps<Props>();
 
-const zaehlung = defineModel<ExternalZaehlungDTO>({
+const zaehlung = defineModel<ExternalZaehlungDto>({
   required: true,
 });
 
@@ -196,7 +196,7 @@ const emits = defineEmits<{
 const DIENSTLEISTER_ID = 1;
 const MOBILITAETSREFERAT_ID = 2;
 
-const items = ref<Array<ChatMessageDTO>>([]);
+const items = ref<Array<ChatMessageDto>>([]);
 const message = ref("");
 
 const { mobile } = useDisplay();
@@ -222,12 +222,12 @@ const itemWidth = computed(() => {
   return mobile.value ? "90%" : "30%";
 });
 
-function getTitle(item: ChatMessageDTO) {
+function getTitle(item: ChatMessageDto) {
   return item.participantId === DIENSTLEISTER_ID
     ? "Dienstleister"
     : "Mobilitätsreferat";
 }
-function getMessageTime(item: ChatMessageDTO) {
+function getMessageTime(item: ChatMessageDto) {
   return dateUtils.getShortVersionOfDateWithTime(item.timestamp || "");
 }
 
@@ -235,8 +235,8 @@ function loadMessages() {
   if (props.showDialog && zaehlung.value.id) {
     items.value = [];
     ChatMessageService.getAllByZaehlungId(zaehlung.value.id)
-      .then((messageDTOs) => {
-        items.value = messageDTOs;
+      .then((messageDtos) => {
+        items.value = messageDtos;
       })
       .catch((error) => snackbarStore.showApiError(error))
       .finally(() => {
@@ -261,16 +261,16 @@ function sendMessage() {
     // Keine Nachricht senden, wenn kein Text eingegeben wurde
     return;
   }
-  const messageDTO: ChatMessageDTO = {} as ChatMessageDTO;
+  const messageDto: ChatMessageDto = {} as ChatMessageDto;
   //Timestamp wird erst im Backend gesetzt (Zeitverzug ist unbedeutend)
-  messageDTO.content = message.value;
-  messageDTO.zaehlungId = zaehlung.value.id;
-  messageDTO.participantId = DIENSTLEISTER_ID;
-  messageDTO.type = "text";
-  messageDTO.uploaded = true;
-  messageDTO.viewed = false;
+  messageDto.content = message.value;
+  messageDto.zaehlungId = zaehlung.value.id;
+  messageDto.participantId = DIENSTLEISTER_ID;
+  messageDto.type = "text";
+  messageDto.uploaded = true;
+  messageDto.viewed = false;
 
-  ChatMessageService.save(messageDTO)
+  ChatMessageService.save(messageDto)
     .then((response) => {
       response.uploaded = true;
       items.value.push(response);

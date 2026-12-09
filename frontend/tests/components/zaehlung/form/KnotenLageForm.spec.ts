@@ -1,8 +1,8 @@
 import type {
-  ExternalKnotenarmDTO,
-  ExternalLaengsverkehrDTO,
-  ExternalQuerungsverkehrDTO,
-  ExternalVerkehrsbeziehungDTO,
+  ExternalKnotenarmDto,
+  ExternalLaengsverkehrDto,
+  ExternalQuerungsverkehrDto,
+  ExternalVerkehrsbeziehungDto,
 } from "@/api/client";
 
 import { shallowMount } from "@vue/test-utils";
@@ -16,7 +16,7 @@ import { useValidationStore } from "@/store/ValidationStore";
 import UploadedFileStatus from "@/types/enum/UploadedFileStatus";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
-function createKnotenarmDTOWithNumber(number: number): ExternalKnotenarmDTO {
+function createKnotenarmDtoWithNumber(number: number): ExternalKnotenarmDto {
   return {
     nummer: number,
     strassenname: "",
@@ -29,12 +29,12 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
     setActivePinia(createPinia());
   });
 
-  it("stores uploaded CSV lines separately from the knotenarm DTO", async () => {
-    const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
-    zaehlung.knotenarme = [createKnotenarmDTOWithNumber(1)];
+  it("stores uploaded CSV lines separately from the knotenarm Dto", async () => {
+    const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
+    zaehlung.knotenarme = [createKnotenarmDtoWithNumber(1)];
     zaehlung.verkehrsbeziehungen = [
       { von: 1, nach: 2 },
-    ] as Array<ExternalVerkehrsbeziehungDTO>;
+    ] as Array<ExternalVerkehrsbeziehungDto>;
     const wrapper = shallowMount(KnotenLageForm, {
       props: { height: "400px", modelValue: zaehlung },
     });
@@ -60,13 +60,13 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
   });
 
   it("deletes CSV data and synchronizes filename and validation status", () => {
-    const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
-    const arm = createKnotenarmDTOWithNumber(1);
+    const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
+    const arm = createKnotenarmDtoWithNumber(1);
     arm.filename = "upload.csv";
     zaehlung.knotenarme = [arm];
     zaehlung.verkehrsbeziehungen = [
       { von: 1 },
-    ] as Array<ExternalVerkehrsbeziehungDTO>;
+    ] as Array<ExternalVerkehrsbeziehungDto>;
     const fileStore = useKnotenarmFileStore();
     fileStore.setFiledata(1, ["CSV-Inhalt"]);
     fileStore.setFiledata(2, ["Andere CSV"]);
@@ -92,11 +92,11 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
   });
 
   it("ignores pending CSV reads after the editing session has been reset", () => {
-    const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
-    zaehlung.knotenarme = [createKnotenarmDTOWithNumber(1)];
+    const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
+    zaehlung.knotenarme = [createKnotenarmDtoWithNumber(1)];
     zaehlung.verkehrsbeziehungen = [
       { von: 1 },
-    ] as Array<ExternalVerkehrsbeziehungDTO>;
+    ] as Array<ExternalVerkehrsbeziehungDto>;
     const wrapper = shallowMount(KnotenLageForm, {
       props: { height: "400px", modelValue: zaehlung },
     });
@@ -128,15 +128,15 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
   });
 
   it("returns true when the knotenarmnummer belongs to a relevant knotenarm", async () => {
-    const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+    const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
     zaehlung.knotenarme = [
-      createKnotenarmDTOWithNumber(1),
-      createKnotenarmDTOWithNumber(3),
+      createKnotenarmDtoWithNumber(1),
+      createKnotenarmDtoWithNumber(3),
     ];
     zaehlung.verkehrsbeziehungen = [
       { von: 1 },
       { von: 3 },
-    ] as Array<ExternalVerkehrsbeziehungDTO>;
+    ] as Array<ExternalVerkehrsbeziehungDto>;
     const wrapper = shallowMount(KnotenLageForm, {
       props: {
         height: "400px",
@@ -150,8 +150,8 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
   });
 
   it("returns false when the knotenarmnummer does not exist in zaehlung.knotenarme", async () => {
-    const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
-    zaehlung.knotenarme = [createKnotenarmDTOWithNumber(1)];
+    const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
+    zaehlung.knotenarme = [createKnotenarmDtoWithNumber(1)];
     const wrapper = shallowMount(KnotenLageForm, {
       props: {
         height: "400px",
@@ -166,12 +166,12 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
 
   describe("validateIntervallsWithRequiredRichtungsinformationAreExistent", () => {
     it("returns empty for QJS when all required nach+strassenseite combos exist", () => {
-      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
       zaehlung.zaehlart = Zaehlart.Qjs;
       zaehlung.verkehrsbeziehungen = [
         { von: 1, nach: 2, strassenseite: Himmelsrichtung.N },
         { von: 1, nach: 3, strassenseite: Himmelsrichtung.S },
-      ] as Array<ExternalVerkehrsbeziehungDTO>;
+      ] as Array<ExternalVerkehrsbeziehungDto>;
       const wrapper = shallowMount(KnotenLageForm, {
         props: { height: "400px", modelValue: zaehlung },
       });
@@ -190,12 +190,12 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
     });
 
     it("returns error for QJS when a required combo is missing", () => {
-      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
       zaehlung.zaehlart = Zaehlart.Qjs;
       zaehlung.verkehrsbeziehungen = [
         { von: 1, nach: 2, strassenseite: Himmelsrichtung.N },
         { von: 1, nach: 3, strassenseite: Himmelsrichtung.S },
-      ] as Array<ExternalVerkehrsbeziehungDTO>;
+      ] as Array<ExternalVerkehrsbeziehungDto>;
       const wrapper = shallowMount(KnotenLageForm, {
         props: { height: "400px", modelValue: zaehlung },
       });
@@ -215,7 +215,7 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
     });
 
     it("returns empty for FJS when all required strassenseite+richtung combos exist", () => {
-      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
       zaehlung.zaehlart = Zaehlart.Fjs;
       zaehlung.laengsverkehr = [
         {
@@ -228,7 +228,7 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
           strassenseite: Himmelsrichtung.S,
           richtung: Bewegungsrichtung.Aus,
         },
-      ] as Array<ExternalLaengsverkehrDTO>;
+      ] as Array<ExternalLaengsverkehrDto>;
       const wrapper = shallowMount(KnotenLageForm, {
         props: { height: "400px", modelValue: zaehlung },
       });
@@ -247,7 +247,7 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
     });
 
     it("returns error for FJS when a required strassenseite+richtung combo is missing", () => {
-      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
       zaehlung.zaehlart = Zaehlart.Fjs;
       zaehlung.laengsverkehr = [
         {
@@ -260,7 +260,7 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
           strassenseite: Himmelsrichtung.S,
           richtung: Bewegungsrichtung.Aus,
         },
-      ] as Array<ExternalLaengsverkehrDTO>;
+      ] as Array<ExternalLaengsverkehrDto>;
       const wrapper = shallowMount(KnotenLageForm, {
         props: { height: "400px", modelValue: zaehlung },
       });
@@ -282,12 +282,12 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
     });
 
     it("returns empty for QU when all required richtung values are present", () => {
-      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
       zaehlung.zaehlart = Zaehlart.Qu;
       zaehlung.querungsverkehr = [
         { knotenarm: 1, richtung: Himmelsrichtung.O },
         { knotenarm: 1, richtung: Himmelsrichtung.W },
-      ] as Array<ExternalQuerungsverkehrDTO>;
+      ] as Array<ExternalQuerungsverkehrDto>;
       const wrapper = shallowMount(KnotenLageForm, {
         props: { height: "400px", modelValue: zaehlung },
       });
@@ -306,12 +306,12 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
     });
 
     it("returns error for QU when a required richtung is missing", () => {
-      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
       zaehlung.zaehlart = Zaehlart.Qu;
       zaehlung.querungsverkehr = [
         { knotenarm: 1, richtung: Himmelsrichtung.N },
         { knotenarm: 1, richtung: Himmelsrichtung.O },
-      ] as Array<ExternalQuerungsverkehrDTO>;
+      ] as Array<ExternalQuerungsverkehrDto>;
       const wrapper = shallowMount(KnotenLageForm, {
         props: { height: "400px", modelValue: zaehlung },
       });
@@ -329,7 +329,7 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
     });
 
     it("returns empty for KFZ when required nach intervalls are present", () => {
-      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
       zaehlung.zaehlart = Zaehlart.N;
       zaehlung.kreisverkehr = false;
       zaehlung.verkehrsbeziehungen = [
@@ -351,7 +351,7 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
     });
 
     it("returns error for KFZ when a required nach is missing", () => {
-      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
       zaehlung.zaehlart = Zaehlart.N;
       zaehlung.kreisverkehr = false;
       zaehlung.verkehrsbeziehungen = [
@@ -375,11 +375,11 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
     });
 
     it("returns error for QJS when csv contains non-requested nach+strassenseite combos", () => {
-      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
       zaehlung.zaehlart = Zaehlart.Qjs;
       zaehlung.verkehrsbeziehungen = [
         { von: 1, nach: 2, strassenseite: Himmelsrichtung.N },
-      ] as Array<ExternalVerkehrsbeziehungDTO>;
+      ] as Array<ExternalVerkehrsbeziehungDto>;
       const wrapper = shallowMount(KnotenLageForm, {
         props: { height: "400px", modelValue: zaehlung },
       });
@@ -399,7 +399,7 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
     });
 
     it("returns error for FJS when csv contains strassenseite+richtung not requested", () => {
-      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
       zaehlung.zaehlart = Zaehlart.Fjs;
       zaehlung.laengsverkehr = [
         {
@@ -407,7 +407,7 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
           strassenseite: Himmelsrichtung.N,
           richtung: Bewegungsrichtung.Ein,
         },
-      ] as Array<ExternalLaengsverkehrDTO>;
+      ] as Array<ExternalLaengsverkehrDto>;
       const wrapper = shallowMount(KnotenLageForm, {
         props: { height: "400px", modelValue: zaehlung },
       });
@@ -430,11 +430,11 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
     });
 
     it("returns error for QU when csv contains richtung values not requested", () => {
-      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
       zaehlung.zaehlart = Zaehlart.Qu;
       zaehlung.querungsverkehr = [
         { knotenarm: 1, richtung: Himmelsrichtung.W },
-      ] as Array<ExternalQuerungsverkehrDTO>;
+      ] as Array<ExternalQuerungsverkehrDto>;
       const wrapper = shallowMount(KnotenLageForm, {
         props: { height: "400px", modelValue: zaehlung },
       });
@@ -454,12 +454,12 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
     });
 
     it("returns error for KFZ when csv contains not requested nach", () => {
-      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
       zaehlung.zaehlart = Zaehlart.N;
       zaehlung.kreisverkehr = false;
       zaehlung.verkehrsbeziehungen = [
         { von: 1, nach: 2 },
-      ] as Array<ExternalVerkehrsbeziehungDTO>;
+      ] as Array<ExternalVerkehrsbeziehungDto>;
       const wrapper = shallowMount(KnotenLageForm, {
         props: { height: "400px", modelValue: zaehlung },
       });
@@ -479,7 +479,7 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
     });
 
     it("returns error for KFZ kreisverkehr when csv contains not requested nach codes", () => {
-      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+      const zaehlung = DefaultObjectCreator.createDefaultZaehlungDto();
       zaehlung.zaehlart = Zaehlart.N;
       zaehlung.kreisverkehr = true;
       zaehlung.verkehrsbeziehungen = [
@@ -489,7 +489,7 @@ describe("KnotenLageForm.vue - isKnotenarmRelevantForFileUpload", () => {
           vorbei: false,
           heraus: false,
         },
-      ] as Array<ExternalVerkehrsbeziehungDTO>;
+      ] as Array<ExternalVerkehrsbeziehungDto>;
       const wrapper = shallowMount(KnotenLageForm, {
         props: { height: "400px", modelValue: zaehlung },
       });

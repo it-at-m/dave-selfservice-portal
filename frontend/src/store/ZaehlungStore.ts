@@ -1,7 +1,7 @@
 import type {
-  ExternalKnotenarmDTO,
-  ExternalVerkehrsbeziehungDTO,
-  ExternalZaehlungDTO,
+  ExternalKnotenarmDto,
+  ExternalVerkehrsbeziehungDto,
+  ExternalZaehlungDto,
   Fahrzeug,
 } from "@/api/client";
 
@@ -12,7 +12,7 @@ import { Status } from "@/api/client";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
 export const useZaehlungStore = defineStore("zaehlungStore", () => {
-  const zaehlung = ref(DefaultObjectCreator.createDefaultZaehlungDTO());
+  const zaehlung = ref(DefaultObjectCreator.createDefaultZaehlungDto());
 
   const getZaehlung = computed(() => zaehlung.value);
 
@@ -42,7 +42,7 @@ export const useZaehlungStore = defineStore("zaehlungStore", () => {
     zaehlung.value.kategorien ? zaehlung.value.kategorien : []
   );
 
-  function setZaehlung(payload: ExternalZaehlungDTO) {
+  function setZaehlung(payload: ExternalZaehlungDto) {
     zaehlung.value = Object.assign(payload, {
       knotenarme: payload.knotenarme ?? [],
       kategorien: payload.kategorien ?? [],
@@ -52,11 +52,11 @@ export const useZaehlungStore = defineStore("zaehlungStore", () => {
     });
   }
 
-  function setKnotenarme(payload: Array<ExternalKnotenarmDTO>) {
+  function setKnotenarme(payload: Array<ExternalKnotenarmDto>) {
     zaehlung.value.knotenarme = payload;
   }
 
-  function addKnotenarm(payload: ExternalKnotenarmDTO) {
+  function addKnotenarm(payload: ExternalKnotenarmDto) {
     if (!zaehlung.value.knotenarme) {
       zaehlung.value.knotenarme = [];
     }
@@ -64,12 +64,12 @@ export const useZaehlungStore = defineStore("zaehlungStore", () => {
   }
 
   function deleteKnotenarm(payload: number) {
-    let toDelete: ExternalKnotenarmDTO | undefined = undefined;
+    let toDelete: ExternalKnotenarmDto | undefined = undefined;
     if (!zaehlung.value.knotenarme) {
       zaehlung.value.knotenarme = [];
     }
     // Zu löschendes Element suchen
-    zaehlung.value.knotenarme.forEach((knotenarm: ExternalKnotenarmDTO) => {
+    zaehlung.value.knotenarme.forEach((knotenarm: ExternalKnotenarmDto) => {
       if (knotenarm.nummer === payload) {
         toDelete = knotenarm;
       }
@@ -83,13 +83,13 @@ export const useZaehlungStore = defineStore("zaehlungStore", () => {
     }
   }
 
-  function addOrUpdateKnotenarm(payload: ExternalKnotenarmDTO) {
-    let toUpdate: ExternalKnotenarmDTO | undefined = undefined;
+  function addOrUpdateKnotenarm(payload: ExternalKnotenarmDto) {
+    let toUpdate: ExternalKnotenarmDto | undefined = undefined;
     if (!zaehlung.value.knotenarme) {
       zaehlung.value.knotenarme = [];
     }
     // Zu aktualisierendes Element suchen
-    zaehlung.value.knotenarme.forEach((knotenarm: ExternalKnotenarmDTO) => {
+    zaehlung.value.knotenarme.forEach((knotenarm: ExternalKnotenarmDto) => {
       if (knotenarm.nummer === payload.nummer) {
         toUpdate = knotenarm;
       }
@@ -135,20 +135,20 @@ export const useZaehlungStore = defineStore("zaehlungStore", () => {
   }
 
   function addAllVerkehrsbeziehungen(
-    payload: Array<ExternalVerkehrsbeziehungDTO>
+    payload: Array<ExternalVerkehrsbeziehungDto>
   ) {
     zaehlung.value.verkehrsbeziehungen = [];
-    payload.forEach((verkehrsbeziehungDTO: ExternalVerkehrsbeziehungDTO) => {
-      zaehlung.value.verkehrsbeziehungen!.push(verkehrsbeziehungDTO);
+    payload.forEach((verkehrsbeziehungDto: ExternalVerkehrsbeziehungDto) => {
+      zaehlung.value.verkehrsbeziehungen!.push(verkehrsbeziehungDto);
     });
   }
 
   function deleteVerkehrsbeziehungByKnotenarmnummer(payload: number) {
     if (zaehlung.value.verkehrsbeziehungen) {
-      const toDelete: Array<ExternalVerkehrsbeziehungDTO> = [];
+      const toDelete: Array<ExternalVerkehrsbeziehungDto> = [];
       // Alle zu löschenden Verkehrsbeziehungen entfernen
       zaehlung.value.verkehrsbeziehungen.forEach(
-        (fz: ExternalVerkehrsbeziehungDTO) => {
+        (fz: ExternalVerkehrsbeziehungDto) => {
           // Vom Knotenarm ausgehende Verkehrsbeziehungen heraussuchen
           if (fz.von === payload) {
             toDelete.push(fz);
@@ -161,7 +161,7 @@ export const useZaehlungStore = defineStore("zaehlungStore", () => {
         }
       );
       // Alle gefundenen Verkehrsbeziehungen entfernen
-      toDelete.forEach((deleteMe: ExternalVerkehrsbeziehungDTO) => {
+      toDelete.forEach((deleteMe: ExternalVerkehrsbeziehungDto) => {
         const index: number =
           zaehlung.value.verkehrsbeziehungen!.indexOf(deleteMe);
         if (index > -1) {
@@ -171,12 +171,12 @@ export const useZaehlungStore = defineStore("zaehlungStore", () => {
     }
   }
 
-  function updateVerkehrsbeziehung(payload: ExternalVerkehrsbeziehungDTO) {
+  function updateVerkehrsbeziehung(payload: ExternalVerkehrsbeziehungDto) {
     if (zaehlung.value.verkehrsbeziehungen) {
-      let toUpdate: ExternalVerkehrsbeziehungDTO | undefined = undefined;
+      let toUpdate: ExternalVerkehrsbeziehungDto | undefined = undefined;
       // Zu aktualisierendes Element suchen
       zaehlung.value.verkehrsbeziehungen.forEach(
-        (verkehrsbeziehung: ExternalVerkehrsbeziehungDTO) => {
+        (verkehrsbeziehung: ExternalVerkehrsbeziehungDto) => {
           if (
             verkehrsbeziehung.von === payload.von &&
             verkehrsbeziehung.nach === payload.nach
@@ -199,12 +199,12 @@ export const useZaehlungStore = defineStore("zaehlungStore", () => {
     }
   }
 
-  function deleteVerkehrsbeziehung(payload: ExternalVerkehrsbeziehungDTO) {
+  function deleteVerkehrsbeziehung(payload: ExternalVerkehrsbeziehungDto) {
     if (zaehlung.value.verkehrsbeziehungen) {
-      let toDelete: ExternalVerkehrsbeziehungDTO | undefined = undefined;
+      let toDelete: ExternalVerkehrsbeziehungDto | undefined = undefined;
       // Alle zu löschenden Verkehrsbeziehungen entfernen
       zaehlung.value.verkehrsbeziehungen.forEach(
-        (fz: ExternalVerkehrsbeziehungDTO) => {
+        (fz: ExternalVerkehrsbeziehungDto) => {
           // Vom Knotenarm ausgehende Verkehrsbeziehungen heraussuchen
           if (fz.von === payload.von && fz.nach === payload.nach) {
             toDelete = fz;
@@ -226,13 +226,13 @@ export const useZaehlungStore = defineStore("zaehlungStore", () => {
   }
 
   function updateVerkehrsbeziehungKreisverkehr(
-    payload: ExternalVerkehrsbeziehungDTO
+    payload: ExternalVerkehrsbeziehungDto
   ) {
     if (zaehlung.value.verkehrsbeziehungen) {
-      let toUpdate: ExternalVerkehrsbeziehungDTO | undefined = undefined;
+      let toUpdate: ExternalVerkehrsbeziehungDto | undefined = undefined;
       // Zu aktualisierendes Element suchen
       zaehlung.value.verkehrsbeziehungen.forEach(
-        (verkehrsbeziehung: ExternalVerkehrsbeziehungDTO) => {
+        (verkehrsbeziehung: ExternalVerkehrsbeziehungDto) => {
           if (
             verkehrsbeziehung.knotenarm === payload.knotenarm &&
             verkehrsbeziehung.heraus === payload.heraus &&
@@ -258,13 +258,13 @@ export const useZaehlungStore = defineStore("zaehlungStore", () => {
   }
 
   function deleteVerkehrsbeziehungKreisverkehr(
-    payload: ExternalVerkehrsbeziehungDTO
+    payload: ExternalVerkehrsbeziehungDto
   ) {
     if (zaehlung.value.verkehrsbeziehungen) {
-      let toDelete: ExternalVerkehrsbeziehungDTO | undefined = undefined;
+      let toDelete: ExternalVerkehrsbeziehungDto | undefined = undefined;
       // Alle zu löschenden Verkehrsbeziehungen entfernen
       zaehlung.value.verkehrsbeziehungen.forEach(
-        (fz: ExternalVerkehrsbeziehungDTO) => {
+        (fz: ExternalVerkehrsbeziehungDto) => {
           // Vom Knotenarm ausgehende Verkehrsbeziehungen heraussuchen
           if (
             fz.knotenarm === payload.knotenarm &&

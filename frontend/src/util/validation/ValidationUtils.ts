@@ -1,4 +1,4 @@
-import type { ExternalKnotenarmDTO, ExternalZaehlungDTO } from "@/api/client";
+import type { ExternalKnotenarmDto, ExternalZaehlungDto } from "@/api/client";
 
 import { isEmpty, isNil, join, sum, toArray, trim, uniq } from "lodash";
 
@@ -110,7 +110,7 @@ export function useValidationUtils() {
   function hasCorrectMetadata(
     csvData: Array<string>,
     knotenarmNr: number,
-    zaehlung: ExternalZaehlungDTO
+    zaehlung: ExternalZaehlungDto
   ): string {
     //Erstellen der erwarteten Metadaten
     const metaZaehlart =
@@ -488,7 +488,7 @@ export function useValidationUtils() {
    * @return `true`, wenn mindestens einem relevanten Knotenarm ein Dateiname fehlt.
    */
   function hasAnyRelevantKnotenarmNoFile(
-    zaehlung: ExternalZaehlungDTO
+    zaehlung: ExternalZaehlungDto
   ): boolean {
     return getRelevantKnotenarmeForFileUpload(zaehlung).some(
       (kn) => !kn.filename
@@ -504,8 +504,8 @@ export function useValidationUtils() {
    * @return Die Knotenarme, die einen Dateiupload benötigen.
    */
   function getRelevantKnotenarmeForFileUpload(
-    zaehlung: ExternalZaehlungDTO
-  ): Array<ExternalKnotenarmDTO> {
+    zaehlung: ExternalZaehlungDto
+  ): Array<ExternalKnotenarmDto> {
     let relevantKnotenarmNumbers = Array<number>();
     if (zaehlung.zaehlart === Zaehlart.Fjs) {
       relevantKnotenarmNumbers = toArray(zaehlung.laengsverkehr)

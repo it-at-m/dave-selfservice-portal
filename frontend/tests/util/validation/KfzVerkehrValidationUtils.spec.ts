@@ -1,4 +1,4 @@
-import type { ExternalVerkehrsbeziehungDTO } from "@/api/client";
+import type { ExternalVerkehrsbeziehungDto } from "@/api/client";
 
 import { describe, expect, it } from "vitest";
 
@@ -41,7 +41,7 @@ describe("useKfzVerkehrValidationUtils", () => {
           hinein: true,
           vorbei: false,
           heraus: false,
-        } as ExternalVerkehrsbeziehungDTO,
+        } as ExternalVerkehrsbeziehungDto,
       ];
       expect(
         utils.validateVerkehrsbeziehungForKreisverkehr(
@@ -59,7 +59,7 @@ describe("useKfzVerkehrValidationUtils", () => {
           hinein: false,
           vorbei: true,
           heraus: false,
-        } as ExternalVerkehrsbeziehungDTO,
+        } as ExternalVerkehrsbeziehungDto,
       ];
       expect(
         utils.validateVerkehrsbeziehungForKreisverkehr(
@@ -71,7 +71,7 @@ describe("useKfzVerkehrValidationUtils", () => {
     });
 
     it("returns an error when no matching verkehrsbeziehung exists", () => {
-      const verkehrsbeziehungen: Array<ExternalVerkehrsbeziehungDTO> = [];
+      const verkehrsbeziehungen: Array<ExternalVerkehrsbeziehungDto> = [];
       expect(
         utils.validateVerkehrsbeziehungForKreisverkehr(
           verkehrsbeziehungen,
@@ -89,8 +89,8 @@ describe("useKfzVerkehrValidationUtils", () => {
       const armNummer = 1;
       const csvDataWithoutHeader = ["10;2", "11;3", "12;2"];
       const verkehrsbeziehungen = [
-        { von: 1, nach: 2 } as ExternalVerkehrsbeziehungDTO,
-        { von: 1, nach: 3 } as ExternalVerkehrsbeziehungDTO,
+        { von: 1, nach: 2 } as ExternalVerkehrsbeziehungDto,
+        { von: 1, nach: 3 } as ExternalVerkehrsbeziehungDto,
       ];
       expect(
         utils.validateRequiredNachIntervallsAreExistent(
@@ -105,8 +105,8 @@ describe("useKfzVerkehrValidationUtils", () => {
       const armNummer = 1;
       const csvDataWithoutHeader = ["10;2"]; // missing 3
       const verkehrsbeziehungen = [
-        { von: 1, nach: 2 } as ExternalVerkehrsbeziehungDTO,
-        { von: 1, nach: 3 } as ExternalVerkehrsbeziehungDTO,
+        { von: 1, nach: 2 } as ExternalVerkehrsbeziehungDto,
+        { von: 1, nach: 3 } as ExternalVerkehrsbeziehungDto,
       ];
       const result = utils.validateRequiredNachIntervallsAreExistent(
         armNummer,
@@ -124,8 +124,8 @@ describe("useKfzVerkehrValidationUtils", () => {
       const armNummer = 1;
       const csvDataWithoutHeader = ["10;2", "11;3"];
       const verkehrsbeziehungen = [
-        { von: 1, nach: 2 } as ExternalVerkehrsbeziehungDTO,
-        { von: 1, nach: 3 } as ExternalVerkehrsbeziehungDTO,
+        { von: 1, nach: 2 } as ExternalVerkehrsbeziehungDto,
+        { von: 1, nach: 3 } as ExternalVerkehrsbeziehungDto,
       ];
       expect(
         utils.validateNonRequiredNachIntervallsAreExistent(
@@ -140,8 +140,8 @@ describe("useKfzVerkehrValidationUtils", () => {
       const armNummer = 1;
       const csvDataWithoutHeader = ["10;2", "11;99"];
       const verkehrsbeziehungen = [
-        { von: 1, nach: 2 } as ExternalVerkehrsbeziehungDTO,
-        { von: 1, nach: 3 } as ExternalVerkehrsbeziehungDTO,
+        { von: 1, nach: 2 } as ExternalVerkehrsbeziehungDto,
+        { von: 1, nach: 3 } as ExternalVerkehrsbeziehungDto,
       ];
       const result = utils.validateNonRequiredNachIntervallsAreExistent(
         armNummer,
@@ -166,13 +166,13 @@ describe("useKfzVerkehrValidationUtils", () => {
           hinein: true,
           vorbei: false,
           heraus: false,
-        } as ExternalVerkehrsbeziehungDTO,
+        } as ExternalVerkehrsbeziehungDto,
         {
           knotenarm: 1,
           hinein: false,
           vorbei: true,
           heraus: false,
-        } as ExternalVerkehrsbeziehungDTO,
+        } as ExternalVerkehrsbeziehungDto,
       ];
       expect(
         utils.validateRequiredNachIntervallsAreExistentForKreisverkehr(
@@ -192,13 +192,13 @@ describe("useKfzVerkehrValidationUtils", () => {
           hinein: true,
           vorbei: false,
           heraus: false,
-        } as ExternalVerkehrsbeziehungDTO,
+        } as ExternalVerkehrsbeziehungDto,
         {
           knotenarm: 1,
           hinein: false,
           vorbei: true,
           heraus: false,
-        } as ExternalVerkehrsbeziehungDTO,
+        } as ExternalVerkehrsbeziehungDto,
       ];
       const result =
         utils.validateRequiredNachIntervallsAreExistentForKreisverkehr(
@@ -222,13 +222,13 @@ describe("useKfzVerkehrValidationUtils", () => {
           hinein: true,
           vorbei: false,
           heraus: false,
-        } as ExternalVerkehrsbeziehungDTO,
+        } as ExternalVerkehrsbeziehungDto,
         {
           knotenarm: 1,
           hinein: false,
           vorbei: true,
           heraus: false,
-        } as ExternalVerkehrsbeziehungDTO,
+        } as ExternalVerkehrsbeziehungDto,
       ];
       expect(
         utils.validateNonRequiredNachIntervallsAreExistentForKreisverkehr(
@@ -248,13 +248,13 @@ describe("useKfzVerkehrValidationUtils", () => {
           hinein: true,
           vorbei: false,
           heraus: false,
-        } as ExternalVerkehrsbeziehungDTO,
+        } as ExternalVerkehrsbeziehungDto,
         {
           knotenarm: 1,
           hinein: false,
           vorbei: true,
           heraus: false,
-        } as ExternalVerkehrsbeziehungDTO,
+        } as ExternalVerkehrsbeziehungDto,
       ];
       const result =
         utils.validateNonRequiredNachIntervallsAreExistentForKreisverkehr(
@@ -273,7 +273,7 @@ describe("useKfzVerkehrValidationUtils", () => {
   describe("validateNachValueForKreuzung", () => {
     it("returns undefined when a matching verkehrsbeziehung exists (trim and parse)", () => {
       const verkehrsbeziehungen = [
-        { von: 1, nach: 2 } as ExternalVerkehrsbeziehungDTO,
+        { von: 1, nach: 2 } as ExternalVerkehrsbeziehungDto,
       ];
       expect(
         utils.validateNachValueForKreuzung(verkehrsbeziehungen, 1, " 2 ")
@@ -282,7 +282,7 @@ describe("useKfzVerkehrValidationUtils", () => {
 
     it("returns an error when no matching verkehrsbeziehung exists", () => {
       const verkehrsbeziehungen = [
-        { von: 1, nach: 3 } as ExternalVerkehrsbeziehungDTO,
+        { von: 1, nach: 3 } as ExternalVerkehrsbeziehungDto,
       ];
       expect(
         utils.validateNachValueForKreuzung(verkehrsbeziehungen, 1, "2")

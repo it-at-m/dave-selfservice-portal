@@ -1,9 +1,9 @@
 import type {
-  ConfigurationDTO,
-  ExternalZaehlungDTO,
-  MapConfigurationDTO,
-  TenantConfigurationDTO,
-  ZaehlstelleConfigurationDTO,
+  ConfigurationDto,
+  ExternalZaehlungDto,
+  MapConfigurationDto,
+  TenantConfigurationDto,
+  ZaehlstelleConfigurationDto,
 } from "@/api/client";
 
 import { LatLng } from "leaflet";
@@ -21,7 +21,7 @@ export default class DefaultObjectCreator {
     );
   }
 
-  public static createDefaultZaehlungDTO(): ExternalZaehlungDTO {
+  public static createDefaultZaehlungDto(): ExternalZaehlungDto {
     return {
       knotenarme: [],
       kategorien: [],
@@ -38,21 +38,21 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultConfigurationDTO(): ConfigurationDTO {
+  public static createDefaultConfigurationDto(): ConfigurationDto {
     return {
-      zaehlstelle: this.createDefaultZaehlstelleConfigurationDTO(),
-      tenant: this.createDefaultTenantConfigurationDTO(),
+      zaehlstelle: this.createDefaultZaehlstelleConfigurationDto(),
+      tenant: this.createDefaultTenantConfigurationDto(),
     };
   }
 
-  public static createDefaultZaehlstelleConfigurationDTO(): ZaehlstelleConfigurationDTO {
+  public static createDefaultZaehlstelleConfigurationDto(): ZaehlstelleConfigurationDto {
     return {
       automaticNumberAssignment: true,
       linkDocumentationCsvFileForUploadZaehlung: "",
     };
   }
 
-  public static createDefaultMapConfigurationDTO(): MapConfigurationDTO {
+  public static createDefaultMapConfigurationDto(): MapConfigurationDto {
     return {
       // München Zentrum
       lat: "48.137227",
@@ -63,10 +63,10 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultTenantConfigurationDTO(): TenantConfigurationDTO {
+  public static createDefaultTenantConfigurationDto(): TenantConfigurationDto {
     return {
       datenportalHeader: "",
-      mapConfiguration: this.createDefaultMapConfigurationDTO(),
+      mapConfiguration: this.createDefaultMapConfigurationDto(),
     };
   }
 }

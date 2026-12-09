@@ -1251,10 +1251,10 @@
 
 <script setup lang="ts">
 import type {
-  ExternalKnotenarmDTO,
-  ExternalLaengsverkehrDTO,
-  ExternalQuerungsverkehrDTO,
-  ExternalZaehlungDTO,
+  ExternalKnotenarmDto,
+  ExternalLaengsverkehrDto,
+  ExternalQuerungsverkehrDto,
+  ExternalZaehlungDto,
 } from "@/api/client";
 
 import { cloneDeep, isEmpty, remove, toArray } from "lodash";
@@ -1271,7 +1271,7 @@ const props = withDefaults(defineProps<Props>(), {
   clickable: true,
 });
 
-const zaehlung = defineModel<ExternalZaehlungDTO>("zaehlung", {
+const zaehlung = defineModel<ExternalZaehlungDto>("zaehlung", {
   required: true,
 });
 
@@ -1282,17 +1282,17 @@ const passiveColor = "#9E9E9E";
 
 const availableKnotenarme = computed(() => {
   return (zaehlung.value.knotenarme ?? []).map(
-    (arm: ExternalKnotenarmDTO) => arm.nummer
+    (arm: ExternalKnotenarmDto) => arm.nummer
   );
 });
 const hasAvailableKnotenarme = computed(() => {
   return availableKnotenarme.value.length > 0;
 });
 
-const selectedLaengsverkehre = computed<Array<ExternalLaengsverkehrDTO>>(() => {
+const selectedLaengsverkehre = computed<Array<ExternalLaengsverkehrDto>>(() => {
   return toArray(zaehlung.value.laengsverkehr);
 });
-const selectedQuerungsverkehre = computed<Array<ExternalQuerungsverkehrDTO>>(
+const selectedQuerungsverkehre = computed<Array<ExternalQuerungsverkehrDto>>(
   () => {
     return toArray(zaehlung.value.querungsverkehr);
   }
@@ -1315,7 +1315,7 @@ function calculateColorOfLaengsverkehr(
   strassenseite: Himmelsrichtung
 ): string | undefined {
   let color = passiveColor;
-  const clickedLaengsverkehr: ExternalLaengsverkehrDTO = createLaengsverkehr(
+  const clickedLaengsverkehr: ExternalLaengsverkehrDto = createLaengsverkehr(
     knotenarm,
     richtung,
     strassenseite
@@ -1342,7 +1342,7 @@ function calculateColorOfQuerungsverkehr(
   richtung: Himmelsrichtung
 ): string | undefined {
   let color = passiveColor;
-  const clickedQuerungsverkehr: ExternalQuerungsverkehrDTO =
+  const clickedQuerungsverkehr: ExternalQuerungsverkehrDto =
     createQuerungsverkehr(knotenarm, richtung);
   const index = findIndexInSelectedQuerungsverkehreForClickedQuerungsverkehr(
     clickedQuerungsverkehr
@@ -1416,7 +1416,7 @@ function activateOrDeactivateTotalKnotenarm(knotenarm: number) {
 
 function deselectLaengsverkehreOfKnotenarm(knotenarm: number) {
   const laengsverkehre = toArray(cloneDeep(selectedLaengsverkehre.value));
-  remove(laengsverkehre, function (laengsverkehr: ExternalLaengsverkehrDTO) {
+  remove(laengsverkehre, function (laengsverkehr: ExternalLaengsverkehrDto) {
     return laengsverkehr.knotenarm === knotenarm;
   });
   zaehlung.value.laengsverkehr = laengsverkehre;
@@ -1425,7 +1425,7 @@ function deselectLaengsverkehreOfKnotenarm(knotenarm: number) {
 function laengsverkehrForKnotenarmStillSelected(knotenarm: number): boolean {
   return !isEmpty(
     selectedLaengsverkehre.value.filter(
-      (laengsverkehr: ExternalLaengsverkehrDTO) =>
+      (laengsverkehr: ExternalLaengsverkehrDto) =>
         laengsverkehr.knotenarm === knotenarm
     )
   );
@@ -1683,7 +1683,7 @@ function deselectQuerungsverkehreOfKnotenarm(knotenarm: number) {
   const querungsverkehre = toArray(cloneDeep(selectedQuerungsverkehre.value));
   remove(
     querungsverkehre,
-    function (querungsverkehr: ExternalQuerungsverkehrDTO) {
+    function (querungsverkehr: ExternalQuerungsverkehrDto) {
       return querungsverkehr.knotenarm === knotenarm;
     }
   );
@@ -1693,7 +1693,7 @@ function deselectQuerungsverkehreOfKnotenarm(knotenarm: number) {
 function querungsverkehreForKnotenarmStillSelected(knotenarm: number): boolean {
   return !isEmpty(
     selectedQuerungsverkehre.value.filter(
-      (querungsverkehr: ExternalQuerungsverkehrDTO) =>
+      (querungsverkehr: ExternalQuerungsverkehrDto) =>
         querungsverkehr.knotenarm === knotenarm
     )
   );
@@ -1808,7 +1808,7 @@ function handleClickOnLaengsverkehr(
   richtung: Bewegungsrichtung,
   strassenseite: Himmelsrichtung
 ): void {
-  const clickedLaengsverkehr: ExternalLaengsverkehrDTO = createLaengsverkehr(
+  const clickedLaengsverkehr: ExternalLaengsverkehrDto = createLaengsverkehr(
     knotenarm,
     richtung,
     strassenseite
@@ -1834,7 +1834,7 @@ function handleClickOnQuerungsverkehr(
   knotenarm: number,
   richtung: Himmelsrichtung
 ): void {
-  const clickedQuerungsverkehr: ExternalQuerungsverkehrDTO =
+  const clickedQuerungsverkehr: ExternalQuerungsverkehrDto =
     createQuerungsverkehr(knotenarm, richtung);
 
   const querungsverkehre = toArray(cloneDeep(selectedQuerungsverkehre.value));
@@ -1853,10 +1853,10 @@ function handleClickOnQuerungsverkehr(
 }
 
 function findIndexInSelectedLaengsverkehreForClickedLaengsverkehr(
-  clickedLaengsverkehr: ExternalLaengsverkehrDTO
+  clickedLaengsverkehr: ExternalLaengsverkehrDto
 ) {
   return selectedLaengsverkehre.value.findIndex(
-    (laengsverkehr: ExternalLaengsverkehrDTO) => {
+    (laengsverkehr: ExternalLaengsverkehrDto) => {
       return (
         laengsverkehr.knotenarm === clickedLaengsverkehr.knotenarm &&
         laengsverkehr.richtung === clickedLaengsverkehr.richtung &&
@@ -1867,10 +1867,10 @@ function findIndexInSelectedLaengsverkehreForClickedLaengsverkehr(
 }
 
 function findIndexInSelectedQuerungsverkehreForClickedQuerungsverkehr(
-  clickedQuerungsverkehr: ExternalQuerungsverkehrDTO
+  clickedQuerungsverkehr: ExternalQuerungsverkehrDto
 ) {
   return selectedQuerungsverkehre.value.findIndex(
-    (querungsverkehr: ExternalQuerungsverkehrDTO) => {
+    (querungsverkehr: ExternalQuerungsverkehrDto) => {
       return (
         querungsverkehr.knotenarm === clickedQuerungsverkehr.knotenarm &&
         querungsverkehr.richtung === clickedQuerungsverkehr.richtung
@@ -1883,8 +1883,8 @@ function createLaengsverkehr(
   knotenarm: number,
   richtung: Bewegungsrichtung,
   strassenseite: Himmelsrichtung
-): ExternalLaengsverkehrDTO {
-  const laengsverkehr = {} as ExternalLaengsverkehrDTO;
+): ExternalLaengsverkehrDto {
+  const laengsverkehr = {} as ExternalLaengsverkehrDto;
   laengsverkehr.knotenarm = knotenarm;
   laengsverkehr.richtung = richtung;
   laengsverkehr.strassenseite = strassenseite;
@@ -1894,8 +1894,8 @@ function createLaengsverkehr(
 function createQuerungsverkehr(
   knotenarm: number,
   richtung: Himmelsrichtung
-): ExternalQuerungsverkehrDTO {
-  const querungsverkehr = {} as ExternalQuerungsverkehrDTO;
+): ExternalQuerungsverkehrDto {
+  const querungsverkehr = {} as ExternalQuerungsverkehrDto;
   querungsverkehr.knotenarm = knotenarm;
   querungsverkehr.richtung = richtung;
   return querungsverkehr;

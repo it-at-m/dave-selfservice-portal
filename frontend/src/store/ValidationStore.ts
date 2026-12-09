@@ -1,4 +1,4 @@
-import type { ExternalKnotenarmDTO } from "@/api/client";
+import type { ExternalKnotenarmDto } from "@/api/client";
 
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
@@ -35,7 +35,7 @@ export const useValidationStore = defineStore("validationStore", () => {
    * @param status neuer Status des Knotenarms
    */
   function setUploadedFileStatus(
-    knotenarm: ExternalKnotenarmDTO,
+    knotenarm: ExternalKnotenarmDto,
     status: UploadedFileStatus
   ) {
     uploadedFileStatusByKnotenarm.value.set(knotenarm.nummer, status);
@@ -45,9 +45,9 @@ export const useValidationStore = defineStore("validationStore", () => {
    * Initialisiert die uploadedFileStatusByKnotenarm-Map für alle Knotenarme der Zählung.
    * Wenn bereits Dateien hochgeladen wurden, wird der Status auf VALID gesetzt, sonst auf MISSING.
    *
-   * @param knotenarme Array von KnotenarmDTOs der Zählung
+   * @param knotenarme Array von KnotenarmDtos der Zählung
    */
-  function initUploadedFileStatus(knotenarme: Array<ExternalKnotenarmDTO>) {
+  function initUploadedFileStatus(knotenarme: Array<ExternalKnotenarmDto>) {
     uploadedFileStatusByKnotenarm.value = new Map(
       knotenarme.map((knotenarm) => [
         knotenarm.nummer,

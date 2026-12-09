@@ -1,10 +1,10 @@
 import type {
-  ExternalKnotenarmDTO,
-  ExternalLaengsverkehrDTO,
-  ExternalQuerungsverkehrDTO,
-  ExternalVerkehrsbeziehungDTO,
-  ExternalZaehlungDTO,
-  ZeitintervallDTO,
+  ExternalKnotenarmDto,
+  ExternalLaengsverkehrDto,
+  ExternalQuerungsverkehrDto,
+  ExternalVerkehrsbeziehungDto,
+  ExternalZaehlungDto,
+  ZeitintervallDto,
 } from "@/api/client";
 import type { StartUhrzeitEndeUhrzeit } from "@/types/common/StartUhrzeitEndeUhrzeit";
 
@@ -20,7 +20,7 @@ export function useCsvToZeitintervallTransformationUtils() {
   const knotenarmFileStore = useKnotenarmFileStore();
 
   function transformCsvDataInKnotenarmeToZeitintervalleAndAddToZaehlung(
-    zaehlung: ExternalZaehlungDTO
+    zaehlung: ExternalZaehlungDto
   ) {
     const zaehlart = zaehlung.zaehlart;
 
@@ -40,14 +40,14 @@ export function useCsvToZeitintervallTransformationUtils() {
    * Bereitet die tiefen Kopie auf das Speichern vor.
    * D.h. es werden die CSV-Files in Zeitintervall-Objekte umgewandelt
    * und den Verkehrsbeziehungen zu geordnet. Für alle Zählarten außer FJS, QJS und QU.
-   * @param {ExternalZaehlungDTO} zaehlung - Die Zählung, die zum Speichern aufbereitet werden soll.
+   * @param {ExternalZaehlungDto} zaehlung - Die Zählung, die zum Speichern aufbereitet werden soll.
    */
-  function prepareForSaveZaehlung(zaehlung: ExternalZaehlungDTO) {
+  function prepareForSaveZaehlung(zaehlung: ExternalZaehlungDto) {
     const zeitintervalleProVerkehrsbeziehung: Map<
       string,
-      Array<ZeitintervallDTO>
-    > = new Map<string, Array<ZeitintervallDTO>>();
-    zaehlung.knotenarme?.forEach((arm: ExternalKnotenarmDTO) => {
+      Array<ZeitintervallDto>
+    > = new Map<string, Array<ZeitintervallDto>>();
+    zaehlung.knotenarme?.forEach((arm: ExternalKnotenarmDto) => {
       const filedata = knotenarmFileStore.getFiledata(arm.nummer);
       if (arm.filename && filedata.length > 0) {
         transformCsvDataToVerkehrsbeziehung(filedata).forEach((value, key) => {
@@ -57,7 +57,7 @@ export function useCsvToZeitintervallTransformationUtils() {
     });
 
     zaehlung.verkehrsbeziehungen?.forEach(
-      (fz: ExternalVerkehrsbeziehungDTO) => {
+      (fz: ExternalVerkehrsbeziehungDto) => {
         const key: string = getKeyOfVerkehrsbeziehung(
           fz,
           zaehlung.kreisverkehr
@@ -74,16 +74,16 @@ export function useCsvToZeitintervallTransformationUtils() {
    * Diese Funktion bereitet die FJS-Daten für die Speicherung vor.
    * D.h. es werden die CSV-Files in Zeitintervall-Objekte umgewandelt
    * und den Längsverkehren zu geordnet.
-   * @param {ExternalZaehlungDTO} zaehlung - Die Zählung, die zum Speichern aufbereitet werden soll.
+   * @param {ExternalZaehlungDto} zaehlung - Die Zählung, die zum Speichern aufbereitet werden soll.
    */
-  function prepareForSaveZaehlungFjs(zaehlung: ExternalZaehlungDTO) {
+  function prepareForSaveZaehlungFjs(zaehlung: ExternalZaehlungDto) {
     // Map[knotenarmnr][richtung][strassenseite][zeitintervalle]
     const zeitintervalleProStrassenseiteProRichtungProKnotenarm: Map<
       string,
-      Map<string, Map<string, Array<ZeitintervallDTO>>>
-    > = new Map<string, Map<string, Map<string, Array<ZeitintervallDTO>>>>();
+      Map<string, Map<string, Array<ZeitintervallDto>>>
+    > = new Map<string, Map<string, Map<string, Array<ZeitintervallDto>>>>();
 
-    zaehlung.knotenarme?.forEach((knotenarm: ExternalKnotenarmDTO) => {
+    zaehlung.knotenarme?.forEach((knotenarm: ExternalKnotenarmDto) => {
       const filedata = knotenarmFileStore.getFiledata(knotenarm.nummer);
       if (knotenarm.filename && filedata.length > 0) {
         const knotenarmNr: string = filedata[1].split(SEPARATOR)[3];
@@ -96,7 +96,7 @@ export function useCsvToZeitintervallTransformationUtils() {
           } else {
             const values: Array<string> = line.split(SEPARATOR);
 
-            const intervall: ZeitintervallDTO =
+            const intervall: ZeitintervallDto =
               createZeitinvervallFromIntervallNr(values[0]);
 
             if (values[9].trim().length > 0) {
@@ -127,7 +127,7 @@ export function useCsvToZeitintervallTransformationUtils() {
             ) {
               zeitintervalleProStrassenseiteProRichtungProKnotenarm.set(
                 knotenarmNr,
-                new Map<string, Map<string, Array<ZeitintervallDTO>>>()
+                new Map<string, Map<string, Array<ZeitintervallDto>>>()
               );
             }
             if (
@@ -137,7 +137,7 @@ export function useCsvToZeitintervallTransformationUtils() {
             ) {
               zeitintervalleProStrassenseiteProRichtungProKnotenarm
                 .get(knotenarmNr)!
-                .set(richtung, new Map<string, Array<ZeitintervallDTO>>());
+                .set(richtung, new Map<string, Array<ZeitintervallDto>>());
             }
             if (
               !zeitintervalleProStrassenseiteProRichtungProKnotenarm
@@ -148,7 +148,7 @@ export function useCsvToZeitintervallTransformationUtils() {
               zeitintervalleProStrassenseiteProRichtungProKnotenarm
                 .get(knotenarmNr)!
                 .get(richtung)!
-                .set(strassenseite, new Array<ZeitintervallDTO>());
+                .set(strassenseite, new Array<ZeitintervallDto>());
             }
 
             // Zeitintervalle hinzufügen
@@ -163,7 +163,7 @@ export function useCsvToZeitintervallTransformationUtils() {
     });
 
     // Zeitintervalle in bereits vorhandene Längsverkehre einsortieren
-    zaehlung.laengsverkehr?.forEach((lv: ExternalLaengsverkehrDTO) => {
+    zaehlung.laengsverkehr?.forEach((lv: ExternalLaengsverkehrDto) => {
       if (
         isNil(lv.knotenarm) ||
         isNil(lv.richtung) ||
@@ -178,7 +178,7 @@ export function useCsvToZeitintervallTransformationUtils() {
       ) {
         const zeitintervalleProStrassenseiteProRichtung: Map<
           string,
-          Map<string, Array<ZeitintervallDTO>>
+          Map<string, Array<ZeitintervallDto>>
         > = zeitintervalleProStrassenseiteProRichtungProKnotenarm.get(
           lv.knotenarm.toString()
         )!;
@@ -187,7 +187,7 @@ export function useCsvToZeitintervallTransformationUtils() {
         ) {
           const zeitintervalleProStrassenseite: Map<
             string,
-            Array<ZeitintervallDTO>
+            Array<ZeitintervallDto>
           > = zeitintervalleProStrassenseiteProRichtung.get(
             lv.richtung.toString()
           )!;
@@ -205,16 +205,16 @@ export function useCsvToZeitintervallTransformationUtils() {
    * Diese Funktion bereitet die QJS-Daten für die Speicherung vor.
    * D.h. es werden die CSV-Files in Zeitintervall-Objekte umgewandelt
    * und den Verkehrsbeziehungen zu geordnet.
-   * @param {ExternalZaehlungDTO} zaehlung - Die Zählung, die zum Speichern aufbereitet werden soll.
+   * @param {ExternalZaehlungDto} zaehlung - Die Zählung, die zum Speichern aufbereitet werden soll.
    */
-  function prepareForSaveZaehlungQjs(zaehlung: ExternalZaehlungDTO) {
+  function prepareForSaveZaehlungQjs(zaehlung: ExternalZaehlungDto) {
     // Map[knotenarmnr][zielknotenarmnr (nach)][strassenseite][zeitintervalle]
     const zeitintervalleProKnotenarmProZielknotenarmProStrassenseite: Map<
       string,
-      Map<string, Map<string, Array<ZeitintervallDTO>>>
-    > = new Map<string, Map<string, Map<string, Array<ZeitintervallDTO>>>>();
+      Map<string, Map<string, Array<ZeitintervallDto>>>
+    > = new Map<string, Map<string, Map<string, Array<ZeitintervallDto>>>>();
 
-    zaehlung.knotenarme?.forEach((knotenarm: ExternalKnotenarmDTO) => {
+    zaehlung.knotenarme?.forEach((knotenarm: ExternalKnotenarmDto) => {
       const filedata = knotenarmFileStore.getFiledata(knotenarm.nummer);
       if (knotenarm.filename && filedata.length > 0) {
         const knotenarmNr: string = filedata[1].split(SEPARATOR)[3];
@@ -227,7 +227,7 @@ export function useCsvToZeitintervallTransformationUtils() {
           } else {
             const values: Array<string> = line.split(SEPARATOR);
 
-            const intervall: ZeitintervallDTO =
+            const intervall: ZeitintervallDto =
               createZeitinvervallFromIntervallNr(values[0]);
 
             if (values[9].trim().length > 0) {
@@ -258,7 +258,7 @@ export function useCsvToZeitintervallTransformationUtils() {
             ) {
               zeitintervalleProKnotenarmProZielknotenarmProStrassenseite.set(
                 knotenarmNr,
-                new Map<string, Map<string, Array<ZeitintervallDTO>>>()
+                new Map<string, Map<string, Array<ZeitintervallDto>>>()
               );
             }
             if (
@@ -268,7 +268,7 @@ export function useCsvToZeitintervallTransformationUtils() {
             ) {
               zeitintervalleProKnotenarmProZielknotenarmProStrassenseite
                 .get(knotenarmNr)!
-                .set(zielknotenarm, new Map<string, Array<ZeitintervallDTO>>());
+                .set(zielknotenarm, new Map<string, Array<ZeitintervallDto>>());
             }
             if (
               !zeitintervalleProKnotenarmProZielknotenarmProStrassenseite
@@ -279,7 +279,7 @@ export function useCsvToZeitintervallTransformationUtils() {
               zeitintervalleProKnotenarmProZielknotenarmProStrassenseite
                 .get(knotenarmNr)!
                 .get(zielknotenarm)!
-                .set(strassenseite, new Array<ZeitintervallDTO>());
+                .set(strassenseite, new Array<ZeitintervallDto>());
             }
 
             // Zeitintervalle hinzufügen
@@ -295,7 +295,7 @@ export function useCsvToZeitintervallTransformationUtils() {
 
     // Zeitintervalle in bereits vorhandenen Verkehrsbeziehungen einsortieren
     zaehlung.verkehrsbeziehungen?.forEach(
-      (vz: ExternalVerkehrsbeziehungDTO) => {
+      (vz: ExternalVerkehrsbeziehungDto) => {
         if (isNil(vz.von) || isNil(vz.nach) || isNil(vz.strassenseite)) {
           return;
         }
@@ -306,7 +306,7 @@ export function useCsvToZeitintervallTransformationUtils() {
         ) {
           const zeitintervalleProZielknotenarmProStrassenseite: Map<
             string,
-            Map<string, Array<ZeitintervallDTO>>
+            Map<string, Array<ZeitintervallDto>>
           > = zeitintervalleProKnotenarmProZielknotenarmProStrassenseite.get(
             vz.von.toString()
           )!;
@@ -317,7 +317,7 @@ export function useCsvToZeitintervallTransformationUtils() {
           ) {
             const zeitintervalleProStrassenseite: Map<
               string,
-              Array<ZeitintervallDTO>
+              Array<ZeitintervallDto>
             > = zeitintervalleProZielknotenarmProStrassenseite.get(
               vz.nach.toString()
             )!;
@@ -338,17 +338,17 @@ export function useCsvToZeitintervallTransformationUtils() {
    * Bereitet die QU-Daten für das Speichern vor.
    * D.h. es werden die CSV-Files in Zeitintervall-Objekte umgewandelt
    * und den Querungsverkehren zu geordnet.
-   * @param {ExternalZaehlungDTO} zaehlung - Die Zählung, die zum Speichern aufbereitet werden soll.
+   * @param {ExternalZaehlungDto} zaehlung - Die Zählung, die zum Speichern aufbereitet werden soll.
    */
-  function prepareForSaveZaehlungQu(zaehlung: ExternalZaehlungDTO) {
+  function prepareForSaveZaehlungQu(zaehlung: ExternalZaehlungDto) {
     // Map[knotenarmnr][richtung][zeitintervalle]
     const zeitintervalleProRichtungProKnotenarm: Map<
       string,
-      Map<string, Array<ZeitintervallDTO>>
-    > = new Map<string, Map<string, Array<ZeitintervallDTO>>>();
+      Map<string, Array<ZeitintervallDto>>
+    > = new Map<string, Map<string, Array<ZeitintervallDto>>>();
 
     // CSV-Daten aller Knotenarme aus dem Store auslesen
-    zaehlung.knotenarme?.forEach((knotenarm: ExternalKnotenarmDTO) => {
+    zaehlung.knotenarme?.forEach((knotenarm: ExternalKnotenarmDto) => {
       const filedata = knotenarmFileStore.getFiledata(knotenarm.nummer);
       if (knotenarm.filename && filedata.length > 0) {
         const knotenarmNr: string = filedata[1].split(SEPARATOR)[3];
@@ -361,7 +361,7 @@ export function useCsvToZeitintervallTransformationUtils() {
           } else {
             const values: Array<string> = line.split(SEPARATOR);
 
-            const intervall: ZeitintervallDTO =
+            const intervall: ZeitintervallDto =
               createZeitinvervallFromIntervallNr(values[0]);
 
             if (values[9].trim().length > 0) {
@@ -382,7 +382,7 @@ export function useCsvToZeitintervallTransformationUtils() {
             if (!zeitintervalleProRichtungProKnotenarm.has(knotenarmNr)) {
               zeitintervalleProRichtungProKnotenarm.set(
                 knotenarmNr,
-                new Map<string, Array<ZeitintervallDTO>>()
+                new Map<string, Array<ZeitintervallDto>>()
               );
             }
             if (
@@ -392,7 +392,7 @@ export function useCsvToZeitintervallTransformationUtils() {
             ) {
               zeitintervalleProRichtungProKnotenarm
                 .get(knotenarmNr)!
-                .set(richtung, new Array<ZeitintervallDTO>());
+                .set(richtung, new Array<ZeitintervallDto>());
             }
 
             // Zeitintervalle hinzufügenn
@@ -406,14 +406,14 @@ export function useCsvToZeitintervallTransformationUtils() {
     });
 
     // Zeitintervalle in bereits vorhandene Querungsverkehre einsortieren
-    zaehlung.querungsverkehr?.forEach((qu: ExternalQuerungsverkehrDTO) => {
+    zaehlung.querungsverkehr?.forEach((qu: ExternalQuerungsverkehrDto) => {
       if (isNil(qu.knotenarm) || isNil(qu.richtung)) {
         return;
       }
       if (zeitintervalleProRichtungProKnotenarm.has(qu.knotenarm.toString())) {
         const zeitintervalleProRichtung: Map<
           string,
-          Array<ZeitintervallDTO>
+          Array<ZeitintervallDto>
         > = zeitintervalleProRichtungProKnotenarm.get(qu.knotenarm.toString())!;
         if (zeitintervalleProRichtung.has(qu.richtung.toString())) {
           qu.zeitintervalle = zeitintervalleProRichtung.get(
@@ -430,14 +430,14 @@ export function useCsvToZeitintervallTransformationUtils() {
    */
   function transformCsvDataToVerkehrsbeziehung(
     filedata: Array<string>
-  ): Map<string, Array<ZeitintervallDTO>> {
-    const verkehrsbeziehungen: Map<string, Array<ZeitintervallDTO>> = new Map<
+  ): Map<string, Array<ZeitintervallDto>> {
+    const verkehrsbeziehungen: Map<string, Array<ZeitintervallDto>> = new Map<
       string,
-      Array<ZeitintervallDTO>
+      Array<ZeitintervallDto>
     >();
-    const zeitintervalleProNach: Map<string, Array<ZeitintervallDTO>> = new Map<
+    const zeitintervalleProNach: Map<string, Array<ZeitintervallDto>> = new Map<
       string,
-      Array<ZeitintervallDTO>
+      Array<ZeitintervallDto>
     >();
 
     const knotenarmNr: string = filedata[1].split(SEPARATOR)[3];
@@ -449,7 +449,7 @@ export function useCsvToZeitintervallTransformationUtils() {
         // skip Leerzeilen
       } else {
         const values: Array<string> = line.split(SEPARATOR);
-        const intervall: ZeitintervallDTO = createZeitinvervallFromIntervallNr(
+        const intervall: ZeitintervallDto = createZeitinvervallFromIntervallNr(
           values[0]
         );
 
@@ -493,12 +493,12 @@ export function useCsvToZeitintervallTransformationUtils() {
   }
 
   /**
-   * Erstellt ein ZeitintervallDTO mit Start- und Endeuhrzeit auf Basis einer Intervallnr.
+   * Erstellt ein ZeitintervallDto mit Start- und Endeuhrzeit auf Basis einer Intervallnr.
    * @param intervallNr
    */
   function createZeitinvervallFromIntervallNr(
     intervallNr: string
-  ): ZeitintervallDTO {
+  ): ZeitintervallDto {
     const startEndeOfIntervallnummer: StartUhrzeitEndeUhrzeit =
       getStartEndeOfIntervallnummer(intervallNr);
 
@@ -509,7 +509,7 @@ export function useCsvToZeitintervallTransformationUtils() {
   }
 
   function getKeyOfVerkehrsbeziehung(
-    fz: ExternalVerkehrsbeziehungDTO,
+    fz: ExternalVerkehrsbeziehungDto,
     isKreisverkehr: boolean
   ): string {
     let key = `${fz.knotenarm}`;
