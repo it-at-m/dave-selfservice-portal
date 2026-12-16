@@ -49,7 +49,7 @@ describe("ZaehlungService", () => {
       json.verkehrsbeziehungen[0].zeitintervalle
     );
     expect(fetchMock.mock.calls[0][0]).toContain(
-      "/zaehlung/getZaehlungenForExternal"
+      "/zaehlung/get-zaehlungen-for-external"
     );
     expect(fetchMock.mock.calls[0][1]).toMatchObject({
       method: "GET",
@@ -62,7 +62,7 @@ describe("ZaehlungService", () => {
     expect(JSON.parse(fetchMock.mock.calls[1][1]?.body as string)).toEqual(
       json
     );
-    expect(fetchMock.mock.calls[1][0]).toContain("/zaehlung/saveExternal");
+    expect(fetchMock.mock.calls[1][0]).toContain("/zaehlung/save-external");
   });
 
   it("converts backend failures into an API error", async () => {
