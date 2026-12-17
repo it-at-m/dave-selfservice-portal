@@ -85,10 +85,6 @@ export interface LadeAuswertungSpitzenstundeDTO {
   /**
    *
    */
-  stadtbezirk?: string;
-  /**
-   *
-   */
   stadtbezirkNummer?: number;
   /**
    *
@@ -117,11 +113,7 @@ export interface LadeAuswertungSpitzenstundeDTO {
   /**
    *
    */
-  anteilGueterverkehrAnKfzProzent: number;
-  /**
-   *
-   */
-  anteilSchwerverkehrAnKfzProzent: number;
+  kfz: number;
   /**
    *
    */
@@ -129,7 +121,11 @@ export interface LadeAuswertungSpitzenstundeDTO {
   /**
    *
    */
-  kfz: number;
+  anteilGueterverkehrAnKfzProzent: number;
+  /**
+   *
+   */
+  anteilSchwerverkehrAnKfzProzent: number;
   /**
    *
    */
@@ -162,6 +158,8 @@ export function instanceOfLadeAuswertungSpitzenstundeDTO(
     return false;
   if (!("pkwEinheiten" in value) || value["pkwEinheiten"] === undefined)
     return false;
+  if (!("kfz" in value) || value["kfz"] === undefined) return false;
+  if (!("gesamt" in value) || value["gesamt"] === undefined) return false;
   if (
     !("anteilGueterverkehrAnKfzProzent" in value) ||
     value["anteilGueterverkehrAnKfzProzent"] === undefined
@@ -172,8 +170,6 @@ export function instanceOfLadeAuswertungSpitzenstundeDTO(
     value["anteilSchwerverkehrAnKfzProzent"] === undefined
   )
     return false;
-  if (!("gesamt" in value) || value["gesamt"] === undefined) return false;
-  if (!("kfz" in value) || value["kfz"] === undefined) return false;
   if (!("gueterverkehr" in value) || value["gueterverkehr"] === undefined)
     return false;
   if (!("schwerverkehr" in value) || value["schwerverkehr"] === undefined)
@@ -210,7 +206,6 @@ export function LadeAuswertungSpitzenstundeDTOFromJSONTyped(
     nach: json["nach"] == null ? undefined : json["nach"],
     nummerZaehlstelle:
       json["nummerZaehlstelle"] == null ? undefined : json["nummerZaehlstelle"],
-    stadtbezirk: json["stadtbezirk"] == null ? undefined : json["stadtbezirk"],
     stadtbezirkNummer:
       json["stadtbezirkNummer"] == null ? undefined : json["stadtbezirkNummer"],
     datum: json["datum"] == null ? undefined : parseDate(json["datum"]),
@@ -225,10 +220,10 @@ export function LadeAuswertungSpitzenstundeDTOFromJSONTyped(
       json["zaehlsituationErweitert"] == null
         ? undefined
         : json["zaehlsituationErweitert"],
+    kfz: json["kfz"],
+    gesamt: json["gesamt"],
     anteilGueterverkehrAnKfzProzent: json["anteilGueterverkehrAnKfzProzent"],
     anteilSchwerverkehrAnKfzProzent: json["anteilSchwerverkehrAnKfzProzent"],
-    gesamt: json["gesamt"],
-    kfz: json["kfz"],
     gueterverkehr: json["gueterverkehr"],
     schwerverkehr: json["schwerverkehr"],
   };
@@ -263,7 +258,6 @@ export function LadeAuswertungSpitzenstundeDTOToJSONTyped(
     von: value["von"],
     nach: value["nach"],
     nummerZaehlstelle: value["nummerZaehlstelle"],
-    stadtbezirk: value["stadtbezirk"],
     stadtbezirkNummer: value["stadtbezirkNummer"],
     datum:
       value["datum"] == null ? value["datum"] : serializeDate(value["datum"]),
@@ -272,10 +266,10 @@ export function LadeAuswertungSpitzenstundeDTOToJSONTyped(
     sonderzaehlung: value["sonderzaehlung"],
     zaehlsituation: value["zaehlsituation"],
     zaehlsituationErweitert: value["zaehlsituationErweitert"],
+    kfz: value["kfz"],
+    gesamt: value["gesamt"],
     anteilGueterverkehrAnKfzProzent: value["anteilGueterverkehrAnKfzProzent"],
     anteilSchwerverkehrAnKfzProzent: value["anteilSchwerverkehrAnKfzProzent"],
-    gesamt: value["gesamt"],
-    kfz: value["kfz"],
     gueterverkehr: value["gueterverkehr"],
     schwerverkehr: value["schwerverkehr"],
   };
