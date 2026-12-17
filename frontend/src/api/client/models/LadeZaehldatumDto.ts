@@ -67,11 +67,7 @@ export interface LadeZaehldatumDto {
   /**
    *
    */
-  kfz: number;
-  /**
-   *
-   */
-  gesamt: number;
+  anteilSchwerverkehrAnKfzProzent: number;
   /**
    *
    */
@@ -79,7 +75,11 @@ export interface LadeZaehldatumDto {
   /**
    *
    */
-  anteilSchwerverkehrAnKfzProzent: number;
+  gesamt: number;
+  /**
+   *
+   */
+  kfz: number;
   /**
    *
    */
@@ -112,18 +112,18 @@ export function instanceOfLadeZaehldatumDto(
     return false;
   if (!("pkwEinheiten" in value) || value["pkwEinheiten"] === undefined)
     return false;
-  if (!("kfz" in value) || value["kfz"] === undefined) return false;
-  if (!("gesamt" in value) || value["gesamt"] === undefined) return false;
-  if (
-    !("anteilGueterverkehrAnKfzProzent" in value) ||
-    value["anteilGueterverkehrAnKfzProzent"] === undefined
-  )
-    return false;
   if (
     !("anteilSchwerverkehrAnKfzProzent" in value) ||
     value["anteilSchwerverkehrAnKfzProzent"] === undefined
   )
     return false;
+  if (
+    !("anteilGueterverkehrAnKfzProzent" in value) ||
+    value["anteilGueterverkehrAnKfzProzent"] === undefined
+  )
+    return false;
+  if (!("gesamt" in value) || value["gesamt"] === undefined) return false;
+  if (!("kfz" in value) || value["kfz"] === undefined) return false;
   if (!("schwerverkehr" in value) || value["schwerverkehr"] === undefined)
     return false;
   if (!("gueterverkehr" in value) || value["gueterverkehr"] === undefined)
@@ -154,10 +154,10 @@ export function LadeZaehldatumDtoFromJSONTyped(
     fahrradfahrer: json["fahrradfahrer"],
     fussgaenger: json["fussgaenger"],
     pkwEinheiten: json["pkwEinheiten"],
-    kfz: json["kfz"],
-    gesamt: json["gesamt"],
-    anteilGueterverkehrAnKfzProzent: json["anteilGueterverkehrAnKfzProzent"],
     anteilSchwerverkehrAnKfzProzent: json["anteilSchwerverkehrAnKfzProzent"],
+    anteilGueterverkehrAnKfzProzent: json["anteilGueterverkehrAnKfzProzent"],
+    gesamt: json["gesamt"],
+    kfz: json["kfz"],
     schwerverkehr: json["schwerverkehr"],
     gueterverkehr: json["gueterverkehr"],
   };
@@ -187,10 +187,10 @@ export function LadeZaehldatumDtoToJSONTyped(
     fahrradfahrer: value["fahrradfahrer"],
     fussgaenger: value["fussgaenger"],
     pkwEinheiten: value["pkwEinheiten"],
-    kfz: value["kfz"],
-    gesamt: value["gesamt"],
-    anteilGueterverkehrAnKfzProzent: value["anteilGueterverkehrAnKfzProzent"],
     anteilSchwerverkehrAnKfzProzent: value["anteilSchwerverkehrAnKfzProzent"],
+    anteilGueterverkehrAnKfzProzent: value["anteilGueterverkehrAnKfzProzent"],
+    gesamt: value["gesamt"],
+    kfz: value["kfz"],
     schwerverkehr: value["schwerverkehr"],
     gueterverkehr: value["gueterverkehr"],
   };

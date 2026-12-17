@@ -36,6 +36,12 @@ apis/PkwEinheitControllerApi.ts
 apis/PkwEinheitEntityControllerApi.ts
 apis/PkwEinheitSearchControllerApi.ts
 apis/ProfileControllerApi.ts
+apis/StadtbezirkControllerApi.ts
+apis/StadtbezirkEntityEntityControllerApi.ts
+apis/StadtbezirkEntitySearchControllerApi.ts
+apis/StadtbezirksviertelEntityEntityControllerApi.ts
+apis/StadtbezirksviertelEntityPropertyReferenceControllerApi.ts
+apis/StadtbezirksviertelEntitySearchControllerApi.ts
 apis/SucheControllerApi.ts
 apis/UnauffaelligerTagEntityControllerApi.ts
 apis/UnauffaelligerTagPropertyReferenceControllerApi.ts
@@ -74,6 +80,8 @@ models/CollectionModelEntityModelDienstleister.ts
 models/CollectionModelEntityModelInfoMessage.ts
 models/CollectionModelEntityModelKalendertag.ts
 models/CollectionModelEntityModelMessstelle.ts
+models/CollectionModelEntityModelStadtbezirkEntity.ts
+models/CollectionModelEntityModelStadtbezirksviertelEntity.ts
 models/CollectionModelEntityModelUnauffaelligerTag.ts
 models/CollectionModelEntityModelZaehlstelle.ts
 models/CollectionModelEntityModelZeitintervall.ts
@@ -104,6 +112,8 @@ models/EntityModelKalendertag.ts
 models/EntityModelMessstelle.ts
 models/EntityModelOptionsmenueSettings.ts
 models/EntityModelPkwEinheit.ts
+models/EntityModelStadtbezirkEntity.ts
+models/EntityModelStadtbezirksviertelEntity.ts
 models/EntityModelUnauffaelligerTag.ts
 models/EntityModelZaehlstelle.ts
 models/EntityModelZeitintervall.ts
@@ -119,6 +129,7 @@ models/FahrzeugOptionsDto.ts
 models/Fahrzeugklasse.ts
 models/FjsKnotenarmValue.ts
 models/FjsStrassenseiteValue.ts
+models/GebietseinheitenDto.ts
 models/GenerateMessstellePdfRequest.ts
 models/GeneratePdfReportRequestAssetsInner.ts
 models/GenerateZaehlungPdfRequest.ts
@@ -130,6 +141,7 @@ models/Heading4Asset.ts
 models/Heading5Asset.ts
 models/Himmelsrichtung.ts
 models/Hochrechnung.ts
+models/Hochrechnungsfaktor.ts
 models/HochrechnungsfaktorDto.ts
 models/HochrechnungsfaktorRequestBody.ts
 models/ImageAsset.ts
@@ -212,6 +224,10 @@ models/PagedModelEntityModelOptionsmenueSettings.ts
 models/PagedModelEntityModelOptionsmenueSettingsEmbedded.ts
 models/PagedModelEntityModelPkwEinheit.ts
 models/PagedModelEntityModelPkwEinheitEmbedded.ts
+models/PagedModelEntityModelStadtbezirkEntity.ts
+models/PagedModelEntityModelStadtbezirkEntityEmbedded.ts
+models/PagedModelEntityModelStadtbezirksviertelEntity.ts
+models/PagedModelEntityModelStadtbezirksviertelEntityEmbedded.ts
 models/PagedModelEntityModelUnauffaelligerTag.ts
 models/PagedModelEntityModelUnauffaelligerTagEmbedded.ts
 models/PagedModelEntityModelZaehlstelle.ts
@@ -234,6 +250,10 @@ models/RepresentationModelObject.ts
 models/ResetAuffaelligkeitenDto.ts
 models/Rounding.ts
 models/SearchAndFilterOptionsDto.ts
+models/StadtbezirkDto.ts
+models/StadtbezirkEntityRequestBody.ts
+models/StadtbezirksviertelDto.ts
+models/StadtbezirksviertelEntityRequestBody.ts
 models/Status.ts
 models/StepLineSeriesEntryBaseDto.ts
 models/StepLineSeriesEntryBigDecimalDto.ts

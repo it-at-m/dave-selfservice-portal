@@ -31,6 +31,10 @@ export interface TenantConfigurationDto {
   /**
    *
    */
+  city?: string;
+  /**
+   *
+   */
   datenportalHeader: string;
   /**
    *
@@ -68,6 +72,7 @@ export function TenantConfigurationDtoFromJSONTyped(
     return json;
   }
   return {
+    city: json["city"] == null ? undefined : json["city"],
     datenportalHeader: json["datenportalHeader"],
     mapConfiguration: MapConfigurationDtoFromJSON(json["mapConfiguration"]),
   };
@@ -88,6 +93,7 @@ export function TenantConfigurationDtoToJSONTyped(
   }
 
   return {
+    city: value["city"],
     datenportalHeader: value["datenportalHeader"],
     mapConfiguration: MapConfigurationDtoToJSON(value["mapConfiguration"]),
   };

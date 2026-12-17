@@ -39,11 +39,11 @@ export interface StepLineSeriesEntryBaseDto {
   /**
    *
    */
-  xaxisIndex: number;
+  yaxisIndex: number;
   /**
    *
    */
-  yaxisIndex: number;
+  xaxisIndex: number;
   /**
    *
    */
@@ -61,9 +61,9 @@ export function instanceOfStepLineSeriesEntryBaseDto(
   value: object
 ): value is StepLineSeriesEntryBaseDto {
   if (!("name" in value) || value["name"] === undefined) return false;
-  if (!("xaxisIndex" in value) || value["xaxisIndex"] === undefined)
-    return false;
   if (!("yaxisIndex" in value) || value["yaxisIndex"] === undefined)
+    return false;
+  if (!("xaxisIndex" in value) || value["xaxisIndex"] === undefined)
     return false;
   if (!("type" in value) || value["type"] === undefined) return false;
   return true;
@@ -98,8 +98,8 @@ export function StepLineSeriesEntryBaseDtoFromJSONTyped(
   }
   return {
     name: json["name"],
-    xaxisIndex: json["xaxisIndex"],
     yaxisIndex: json["yaxisIndex"],
+    xaxisIndex: json["xaxisIndex"],
     yAxisData: json["yAxisData"] == null ? undefined : json["yAxisData"],
     type: json["type"],
   };
@@ -138,8 +138,8 @@ export function StepLineSeriesEntryBaseDtoToJSONTyped(
 
   return {
     name: value["name"],
-    xaxisIndex: value["xaxisIndex"],
     yaxisIndex: value["yaxisIndex"],
+    xaxisIndex: value["xaxisIndex"],
     yAxisData: value["yAxisData"],
     type: value["type"],
   };
