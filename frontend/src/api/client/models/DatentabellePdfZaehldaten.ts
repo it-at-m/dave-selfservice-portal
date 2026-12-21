@@ -103,15 +103,23 @@ export interface DatentabellePdfZaehldaten {
   /**
    *
    */
+  showTabsAnteile?: boolean;
+  /**
+   *
+   */
+  colWidthAnteile?: number;
+  /**
+   *
+   */
+  rightBorderFahrzeugtypen?: string;
+  /**
+   *
+   */
+  rightBorderFahrzeugklassen?: string;
+  /**
+   *
+   */
   rightBorderAnteile?: string;
-  /**
-   *
-   */
-  showTabsFahrzeugklassen?: boolean;
-  /**
-   *
-   */
-  showTabsFahrzeugtypen?: boolean;
   /**
    *
    */
@@ -123,19 +131,11 @@ export interface DatentabellePdfZaehldaten {
   /**
    *
    */
-  colWidthAnteile?: number;
+  showTabsFahrzeugklassen?: boolean;
   /**
    *
    */
-  showTabsAnteile?: boolean;
-  /**
-   *
-   */
-  rightBorderFahrzeugklassen?: string;
-  /**
-   *
-   */
-  rightBorderFahrzeugtypen?: string;
+  showTabsFahrzeugtypen?: boolean;
 }
 
 /**
@@ -214,18 +214,22 @@ export function DatentabellePdfZaehldatenFromJSONTyped(
         : json["showGueterverkehrsanteilProzent"],
     showPkwEinheiten:
       json["showPkwEinheiten"] == null ? undefined : json["showPkwEinheiten"],
+    showTabsAnteile:
+      json["showTabsAnteile"] == null ? undefined : json["showTabsAnteile"],
+    colWidthAnteile:
+      json["colWidthAnteile"] == null ? undefined : json["colWidthAnteile"],
+    rightBorderFahrzeugtypen:
+      json["rightBorderFahrzeugtypen"] == null
+        ? undefined
+        : json["rightBorderFahrzeugtypen"],
+    rightBorderFahrzeugklassen:
+      json["rightBorderFahrzeugklassen"] == null
+        ? undefined
+        : json["rightBorderFahrzeugklassen"],
     rightBorderAnteile:
       json["rightBorderAnteile"] == null
         ? undefined
         : json["rightBorderAnteile"],
-    showTabsFahrzeugklassen:
-      json["showTabsFahrzeugklassen"] == null
-        ? undefined
-        : json["showTabsFahrzeugklassen"],
-    showTabsFahrzeugtypen:
-      json["showTabsFahrzeugtypen"] == null
-        ? undefined
-        : json["showTabsFahrzeugtypen"],
     colWidthFahrzeugklassen:
       json["colWidthFahrzeugklassen"] == null
         ? undefined
@@ -234,18 +238,14 @@ export function DatentabellePdfZaehldatenFromJSONTyped(
       json["colWidthFahrzeugtypen"] == null
         ? undefined
         : json["colWidthFahrzeugtypen"],
-    colWidthAnteile:
-      json["colWidthAnteile"] == null ? undefined : json["colWidthAnteile"],
-    showTabsAnteile:
-      json["showTabsAnteile"] == null ? undefined : json["showTabsAnteile"],
-    rightBorderFahrzeugklassen:
-      json["rightBorderFahrzeugklassen"] == null
+    showTabsFahrzeugklassen:
+      json["showTabsFahrzeugklassen"] == null
         ? undefined
-        : json["rightBorderFahrzeugklassen"],
-    rightBorderFahrzeugtypen:
-      json["rightBorderFahrzeugtypen"] == null
+        : json["showTabsFahrzeugklassen"],
+    showTabsFahrzeugtypen:
+      json["showTabsFahrzeugtypen"] == null
         ? undefined
-        : json["rightBorderFahrzeugtypen"],
+        : json["showTabsFahrzeugtypen"],
   };
 }
 
@@ -287,14 +287,14 @@ export function DatentabellePdfZaehldatenToJSONTyped(
     showSchwerverkehrsanteilProzent: value["showSchwerverkehrsanteilProzent"],
     showGueterverkehrsanteilProzent: value["showGueterverkehrsanteilProzent"],
     showPkwEinheiten: value["showPkwEinheiten"],
+    showTabsAnteile: value["showTabsAnteile"],
+    colWidthAnteile: value["colWidthAnteile"],
+    rightBorderFahrzeugtypen: value["rightBorderFahrzeugtypen"],
+    rightBorderFahrzeugklassen: value["rightBorderFahrzeugklassen"],
     rightBorderAnteile: value["rightBorderAnteile"],
-    showTabsFahrzeugklassen: value["showTabsFahrzeugklassen"],
-    showTabsFahrzeugtypen: value["showTabsFahrzeugtypen"],
     colWidthFahrzeugklassen: value["colWidthFahrzeugklassen"],
     colWidthFahrzeugtypen: value["colWidthFahrzeugtypen"],
-    colWidthAnteile: value["colWidthAnteile"],
-    showTabsAnteile: value["showTabsAnteile"],
-    rightBorderFahrzeugklassen: value["rightBorderFahrzeugklassen"],
-    rightBorderFahrzeugtypen: value["rightBorderFahrzeugtypen"],
+    showTabsFahrzeugklassen: value["showTabsFahrzeugklassen"],
+    showTabsFahrzeugtypen: value["showTabsFahrzeugtypen"],
   };
 }
