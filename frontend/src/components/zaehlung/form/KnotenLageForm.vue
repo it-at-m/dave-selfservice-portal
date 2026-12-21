@@ -143,11 +143,11 @@
 
 <script setup lang="ts">
 import type {
-  ExternalKnotenarmDTO,
-  ExternalLaengsverkehrDTO,
-  ExternalQuerungsverkehrDTO,
-  ExternalVerkehrsbeziehungDTO,
-  ExternalZaehlungDTO,
+  ExternalKnotenarmDto,
+  ExternalLaengsverkehrDto,
+  ExternalQuerungsverkehrDto,
+  ExternalVerkehrsbeziehungDto,
+  ExternalZaehlungDto,
 } from "@/api/client";
 
 import { LatLng } from "leaflet";
@@ -175,7 +175,7 @@ interface Props {
 
 defineProps<Props>();
 
-const zaehlung = defineModel<ExternalZaehlungDTO>({
+const zaehlung = defineModel<ExternalZaehlungDto>({
   required: true,
 });
 
@@ -197,7 +197,7 @@ const resetFileInput = ref<number>(0);
 
 const files = ref<Array<File>>([]);
 
-const relevantKnotenarme = computed<Array<ExternalKnotenarmDTO>>(() => {
+const relevantKnotenarme = computed<Array<ExternalKnotenarmDto>>(() => {
   const knotenarme = validationUtils.getRelevantKnotenarmeForFileUpload(
     zaehlung.value
   );
@@ -239,30 +239,30 @@ const isZaehlungEditable = computed<boolean>(() => {
 
 const bewegungsbeziehungen = computed<
   Array<
-    | ExternalVerkehrsbeziehungDTO
-    | ExternalQuerungsverkehrDTO
-    | ExternalLaengsverkehrDTO
+    | ExternalVerkehrsbeziehungDto
+    | ExternalQuerungsverkehrDto
+    | ExternalLaengsverkehrDto
   >
 >(() => {
   const zaehlart = zaehlung.value?.zaehlart;
 
   let source:
-    | Array<ExternalVerkehrsbeziehungDTO>
-    | Array<ExternalQuerungsverkehrDTO>
-    | Array<ExternalLaengsverkehrDTO>
+    | Array<ExternalVerkehrsbeziehungDto>
+    | Array<ExternalQuerungsverkehrDto>
+    | Array<ExternalLaengsverkehrDto>
     | undefined;
 
   if (zaehlart === Zaehlart.Qu) {
     source = zaehlung.value?.querungsverkehr as
-      | Array<ExternalQuerungsverkehrDTO>
+      | Array<ExternalQuerungsverkehrDto>
       | undefined;
   } else if (zaehlart === Zaehlart.Fjs) {
     source = zaehlung.value?.laengsverkehr as
-      | Array<ExternalLaengsverkehrDTO>
+      | Array<ExternalLaengsverkehrDto>
       | undefined;
   } else {
     source = zaehlung.value?.verkehrsbeziehungen as
-      | Array<ExternalVerkehrsbeziehungDTO>
+      | Array<ExternalVerkehrsbeziehungDto>
       | undefined;
   }
   // toArray sorgt dafür, dass undefined/null in [] umgewandelt werden,
@@ -373,7 +373,7 @@ function fileUpload(): void {
   }
 }
 
-function getStyle(arm: ExternalKnotenarmDTO): string {
+function getStyle(arm: ExternalKnotenarmDto): string {
   let style = "display: none";
   if (arm.filename && arm.filename.trim().length > 0) {
     style = "";
@@ -387,7 +387,7 @@ function wrongFileType(file: File): boolean {
 
 function deleteFile(nummer: number): void {
   validationStore.uploadedFilesChanged = true;
-  relevantKnotenarme.value.forEach((arm: ExternalKnotenarmDTO) => {
+  relevantKnotenarme.value.forEach((arm: ExternalKnotenarmDto) => {
     if (arm.nummer === nummer) {
       validationStore.setUploadedFileStatus(arm, UploadedFileStatus.MISSING);
       arm.filename = "";
@@ -819,7 +819,7 @@ function checkFussverkehrData(
 function validateIntervallsWithRequiredRichtungsinformationAreExistent(
   armNummer: number,
   csvDataWithoutHeader: Array<string>,
-  zaehlung: ExternalZaehlungDTO
+  zaehlung: ExternalZaehlungDto
 ): string {
   if (zaehlung.zaehlart === Zaehlart.Qjs) {
     const nachAndStrassenseiteIntervallsAreExistent =
@@ -960,7 +960,7 @@ function handleCsvFileSelection() {
  */
 function isKnotenarmRelevantForFileUpload(knotenarmnummer: number): boolean {
   return relevantKnotenarme.value.some(
-    (zaehlungArm: ExternalKnotenarmDTO) =>
+    (zaehlungArm: ExternalKnotenarmDto) =>
       zaehlungArm.nummer === knotenarmnummer
   );
 }
@@ -1033,7 +1033,7 @@ function readAndValidateUploadedCsvFiles() {
 
                 itemsProcessed++;
                 relevantKnotenarme.value.forEach(
-                  (zaehlungArm: ExternalKnotenarmDTO) => {
+                  (zaehlungArm: ExternalKnotenarmDto) => {
                     if (zaehlungArm.nummer === knotenarmnummerOfCsv) {
                       // Plausibilitätscheck
                       const errorMessage: string = checkUploadedFiledata(

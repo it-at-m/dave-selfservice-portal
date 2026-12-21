@@ -192,7 +192,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ExternalZaehlungDTO } from "@/api/client";
+import type { ExternalZaehlungDto } from "@/api/client";
 import type KeyVal from "@/types/common/KeyVal";
 
 import { computed, onMounted, ref } from "vue";
@@ -220,7 +220,7 @@ onMounted(() => {
   resetDatum();
 });
 
-const zaehlung = defineModel<ExternalZaehlungDTO>({
+const zaehlung = defineModel<ExternalZaehlungDto>({
   required: true,
 });
 

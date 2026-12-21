@@ -76,7 +76,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ExternalZaehlungDTO } from "@/api/client";
+import type { ExternalZaehlungDto } from "@/api/client";
 
 import { ref } from "vue";
 
@@ -87,7 +87,7 @@ interface Props {
 }
 defineProps<Props>();
 
-const zaehlung = defineModel<ExternalZaehlungDTO>({
+const zaehlung = defineModel<ExternalZaehlungDto>({
   required: true,
 });
 

@@ -1,9 +1,9 @@
 import type {
-  ConfigurationDTO,
-  ExternalZaehlungDTO,
-  MapConfigurationDTO,
-  TenantConfigurationDTO,
-  ZaehlstelleConfigurationDTO,
+  ConfigurationDto,
+  ExternalZaehlungDto,
+  MapConfigurationDto,
+  TenantConfigurationDto,
+  ZaehlstelleConfigurationDto,
 } from "@/api/client";
 
 import { LatLng } from "leaflet";
@@ -21,7 +21,7 @@ export default class DefaultObjectCreator {
     );
   }
 
-  public static createDefaultZaehlungDTO(): ExternalZaehlungDTO {
+  public static createDefaultZaehlungDTO(): ExternalZaehlungDto {
     return {
       knotenarme: [],
       kategorien: [],
@@ -38,21 +38,21 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultConfigurationDTO(): ConfigurationDTO {
+  public static createDefaultConfigurationDTO(): ConfigurationDto {
     return {
       zaehlstelle: this.createDefaultZaehlstelleConfigurationDTO(),
       tenant: this.createDefaultTenantConfigurationDTO(),
     };
   }
 
-  public static createDefaultZaehlstelleConfigurationDTO(): ZaehlstelleConfigurationDTO {
+  public static createDefaultZaehlstelleConfigurationDTO(): ZaehlstelleConfigurationDto {
     return {
       automaticNumberAssignment: true,
       linkDocumentationCsvFileForUploadZaehlung: "",
     };
   }
 
-  public static createDefaultMapConfigurationDTO(): MapConfigurationDTO {
+  public static createDefaultMapConfigurationDTO(): MapConfigurationDto {
     return {
       // München Zentrum
       lat: "48.137227",
@@ -63,7 +63,7 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultTenantConfigurationDTO(): TenantConfigurationDTO {
+  public static createDefaultTenantConfigurationDTO(): TenantConfigurationDto {
     return {
       datenportalHeader: "",
       mapConfiguration: this.createDefaultMapConfigurationDTO(),

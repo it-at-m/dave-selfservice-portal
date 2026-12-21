@@ -29,7 +29,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ExternalZaehlungDTO } from "@/api/client";
+import type { ExternalZaehlungDto } from "@/api/client";
 
 import { Zaehlart } from "@/api/client";
 import KnotenverkehrForm from "@/components/zaehlung/form/verkehrsbeziehungen/KnotenverkehrForm.vue";
@@ -42,7 +42,7 @@ interface Props {
 }
 defineProps<Props>();
 
-const zaehlung = defineModel<ExternalZaehlungDTO>("zaehlung", {
+const zaehlung = defineModel<ExternalZaehlungDto>("zaehlung", {
   required: true,
 });
 </script>

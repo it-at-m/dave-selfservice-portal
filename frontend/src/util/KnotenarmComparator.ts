@@ -1,4 +1,4 @@
-import type { ExternalKnotenarmDTO } from "@/api/client";
+import type { ExternalKnotenarmDto } from "@/api/client";
 
 export default class KnotenarmComparator {
   /**
@@ -8,8 +8,8 @@ export default class KnotenarmComparator {
    * @param b
    */
   public static sortByNumber(
-    a: ExternalKnotenarmDTO,
-    b: ExternalKnotenarmDTO
+    a: ExternalKnotenarmDto,
+    b: ExternalKnotenarmDto
   ): number {
     if (a.nummer < b.nummer) {
       return -1;

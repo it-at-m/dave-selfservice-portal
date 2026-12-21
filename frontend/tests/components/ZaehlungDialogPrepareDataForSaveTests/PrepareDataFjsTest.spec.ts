@@ -1,11 +1,11 @@
-import type { ExternalLaengsverkehrDTO } from "@/api/client";
+import type { ExternalLaengsverkehrDto } from "@/api/client";
 
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import {
   Bewegungsrichtung,
-  ExternalZaehlungDTOFromJSON,
+  ExternalZaehlungDtoFromJSON,
   Himmelsrichtung,
   Quelle,
   Status,
@@ -37,7 +37,7 @@ describe("prepareForSaveZaehlungFjs", () => {
       "1;;W;EIN;;;;;;5;6",
       "2;;W;EIN;;;;;;7;8",
     ]);
-    const zaehlung = ExternalZaehlungDTOFromJSON({
+    const zaehlung = ExternalZaehlungDtoFromJSON({
       id: "2-test",
       entityVersion: 0,
       createdTime: "0",
@@ -163,7 +163,7 @@ describe("prepareForSaveZaehlungFjs", () => {
       (v) =>
         v.strassenseite === Himmelsrichtung.O &&
         v.richtung === Bewegungsrichtung.Ein
-    ) as ExternalLaengsverkehrDTO;
+    ) as ExternalLaengsverkehrDto;
     expect(oEin).toBeDefined();
     expect(oEin?.zeitintervalle?.length).toBe(2);
     expect(oEin?.zeitintervalle?.[0]).toEqual({
@@ -194,7 +194,7 @@ describe("prepareForSaveZaehlungFjs", () => {
       (v) =>
         v.strassenseite === Himmelsrichtung.O &&
         v.richtung === Bewegungsrichtung.Aus
-    ) as ExternalLaengsverkehrDTO;
+    ) as ExternalLaengsverkehrDto;
     expect(oAus).toBeDefined();
     expect(oAus?.zeitintervalle?.length).toBe(2);
     expect(oAus?.zeitintervalle?.[0]).toEqual({
@@ -225,7 +225,7 @@ describe("prepareForSaveZaehlungFjs", () => {
       (v) =>
         v.strassenseite === Himmelsrichtung.W &&
         v.richtung === Bewegungsrichtung.Aus
-    ) as ExternalLaengsverkehrDTO;
+    ) as ExternalLaengsverkehrDto;
     expect(wAus).toBeDefined();
     expect(wAus?.zeitintervalle?.length).toBe(2);
     expect(wAus?.zeitintervalle?.[0]).toEqual({
@@ -256,7 +256,7 @@ describe("prepareForSaveZaehlungFjs", () => {
       (v) =>
         v.strassenseite === Himmelsrichtung.W &&
         v.richtung === Bewegungsrichtung.Ein
-    ) as ExternalLaengsverkehrDTO;
+    ) as ExternalLaengsverkehrDto;
     expect(wEin).toBeDefined();
     expect(wEin?.zeitintervalle?.length).toBe(2);
     expect(wEin?.zeitintervalle?.[0]).toEqual({

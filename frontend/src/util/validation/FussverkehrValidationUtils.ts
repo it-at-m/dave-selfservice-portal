@@ -1,7 +1,7 @@
 import type {
-  ExternalLaengsverkehrDTO,
-  ExternalQuerungsverkehrDTO,
-  ExternalVerkehrsbeziehungDTO,
+  ExternalLaengsverkehrDto,
+  ExternalQuerungsverkehrDto,
+  ExternalVerkehrsbeziehungDto,
 } from "@/api/client";
 
 import { difference, isEmpty, toArray } from "lodash";
@@ -111,7 +111,7 @@ export function useFussverkehrValidationUtils() {
   function validateRequiredNachAndStrassenseiteIntervallsForQjsAreExistent(
     armNummer: number,
     csvDataWithoutHeader: Array<string>,
-    verkehrsbeziehungen: Array<ExternalVerkehrsbeziehungDTO> = []
+    verkehrsbeziehungen: Array<ExternalVerkehrsbeziehungDto> = []
   ) {
     const nachAndStrassenseiteOfEachLine = csvDataWithoutHeader
       .filter((csvLine) => !isEmpty(csvLine))
@@ -152,7 +152,7 @@ export function useFussverkehrValidationUtils() {
   function validateNonRequiredNachAndStrassenseiteIntervallsForQjsAreExistent(
     armNummer: number,
     csvDataWithoutHeader: Array<string>,
-    verkehrsbeziehungen: Array<ExternalVerkehrsbeziehungDTO> = []
+    verkehrsbeziehungen: Array<ExternalVerkehrsbeziehungDto> = []
   ) {
     const nachAndStrassenseiteOfEachLine = csvDataWithoutHeader
       .filter((csvLine) => !isEmpty(csvLine))
@@ -193,7 +193,7 @@ export function useFussverkehrValidationUtils() {
   function validateRequiredStrassenseiteAndRichtungIntervallsForFjsAreExistent(
     armNummer: number,
     csvDataWithoutHeader: Array<string>,
-    laengsverkehre: Array<ExternalLaengsverkehrDTO> = []
+    laengsverkehre: Array<ExternalLaengsverkehrDto> = []
   ) {
     const strassenseiteAndRichtungOfEachLine = csvDataWithoutHeader
       .filter((csvLine) => !isEmpty(csvLine))
@@ -232,7 +232,7 @@ export function useFussverkehrValidationUtils() {
   function validateNonRequiredStrassenseiteAndRichtungIntervallsForFjsAreExistent(
     armNummer: number,
     csvDataWithoutHeader: Array<string>,
-    laengsverkehre: Array<ExternalLaengsverkehrDTO> = []
+    laengsverkehre: Array<ExternalLaengsverkehrDto> = []
   ) {
     const strassenseiteAndRichtungOfEachLine = csvDataWithoutHeader
       .filter((csvLine) => !isEmpty(csvLine))
@@ -271,7 +271,7 @@ export function useFussverkehrValidationUtils() {
   function validateRequiredRichtungIntervallsForQuAreExistent(
     armNummer: number,
     csvDataWithoutHeader: Array<string>,
-    querungsverkehre: Array<ExternalQuerungsverkehrDTO> = []
+    querungsverkehre: Array<ExternalQuerungsverkehrDto> = []
   ) {
     const richtungOfEachLine = csvDataWithoutHeader
       .filter((csvLine) => !isEmpty(csvLine))
@@ -305,7 +305,7 @@ export function useFussverkehrValidationUtils() {
   function validateNonRequiredRichtungIntervallsForQuAreExistent(
     armNummer: number,
     csvDataWithoutHeader: Array<string>,
-    querungsverkehre: Array<ExternalQuerungsverkehrDTO> = []
+    querungsverkehre: Array<ExternalQuerungsverkehrDto> = []
   ) {
     const richtungOfEachLine = csvDataWithoutHeader
       .filter((csvLine) => !isEmpty(csvLine))

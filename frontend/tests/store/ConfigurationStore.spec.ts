@@ -1,7 +1,7 @@
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { ConfigurationDTOFromJSON } from "@/api/client";
+import { ConfigurationDtoFromJSON } from "@/api/client";
 import { useConfigurationStore } from "@/store/ConfigurationStore";
 
 describe("ConfigurationStore", () => {
@@ -33,7 +33,7 @@ describe("ConfigurationStore", () => {
       layerNameToDisplay: "Karte",
       attribution: "Beispiel",
     };
-    const configuration = ConfigurationDTOFromJSON({
+    const configuration = ConfigurationDtoFromJSON({
       zaehlstelle: { automaticNumberAssignment: false },
       tenant: {
         datenportalHeader: "Datenportal",
