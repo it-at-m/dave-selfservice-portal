@@ -1,7 +1,7 @@
 import type {
-  BackendIdDTO,
-  ExternalZaehlungDTO,
-  UpdateStatusDTO,
+  BackendIdDto,
+  ExternalZaehlungDto,
+  UpdateStatusDto,
 } from "@/api/client";
 
 import { ZaehlungControllerApi } from "@/api/client";
@@ -15,25 +15,25 @@ export default class ZaehlungService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static saveExternalZaehlung(data: ExternalZaehlungDTO) {
+  static saveExternalZaehlung(data: ExternalZaehlungDto) {
     return handleOpenApiError(
       this.API.saveExternalZaehlung({
-        externalZaehlungDTO: data,
+        externalZaehlungDto: data,
       }).then((response) => response),
       "Beim Speichern der Zählung ist ein Fehler aufgetreten. Bitte Daten kontrollieren."
     );
   }
 
-  static updateStatus(updateStatusDto: UpdateStatusDTO): Promise<BackendIdDTO> {
+  static updateStatus(updateStatusDto: UpdateStatusDto): Promise<BackendIdDto> {
     return handleOpenApiError(
       this.API.updateStatus({
-        updateStatusDTO: updateStatusDto,
+        updateStatusDto: updateStatusDto,
       }).then((response) => response),
       "Beim Speichern der Zählung ist ein Fehler aufgetreten. Bitte Daten kontrollieren."
     );
   }
 
-  static getAllRelevantZaehlungen(): Promise<Array<ExternalZaehlungDTO>> {
+  static getAllRelevantZaehlungen(): Promise<Array<ExternalZaehlungDto>> {
     return handleOpenApiError(
       this.API.getZaehlungenForExternal(),
       "Beim Laden der Zählung ist ein Fehler aufgetreten."

@@ -1,13 +1,13 @@
 import type {
-  ExternalVerkehrsbeziehungDTO,
-  HochrechnungsfaktorDTO,
+  ExternalVerkehrsbeziehungDto,
+  HochrechnungsfaktorDto,
 } from "@/api/client";
 
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import {
-  ExternalZaehlungDTOFromJSON,
+  ExternalZaehlungDtoFromJSON,
   Himmelsrichtung,
   Quelle,
   Status,
@@ -49,7 +49,7 @@ describe("prepareForSaveZaehlungQjs", () => {
       "2;1;S;;;;;;;4;5",
       "3;1;S;;;;;;;5;6",
     ]);
-    const hfexample: HochrechnungsfaktorDTO = {
+    const hfexample: HochrechnungsfaktorDto = {
       id: "1",
       entityVersion: 0,
       active: true,
@@ -59,7 +59,7 @@ describe("prepareForSaveZaehlungQjs", () => {
       gv: 1,
       defaultFaktor: true,
     };
-    const zaehlung = ExternalZaehlungDTOFromJSON({
+    const zaehlung = ExternalZaehlungDtoFromJSON({
       id: "1",
       entityVersion: 0,
       createdTime: "0",
@@ -184,7 +184,7 @@ describe("prepareForSaveZaehlungQjs", () => {
     const von1nach2n = zaehlung.verkehrsbeziehungen?.find(
       (v) =>
         v.strassenseite === Himmelsrichtung.N && v.von === 1 && v.nach === 2
-    ) as ExternalVerkehrsbeziehungDTO;
+    ) as ExternalVerkehrsbeziehungDto;
     expect(von1nach2n).toBeDefined();
     expect(von1nach2n?.zeitintervalle?.length).toBe(3);
     expect(von1nach2n?.zeitintervalle?.[0]).toEqual({
@@ -225,7 +225,7 @@ describe("prepareForSaveZaehlungQjs", () => {
     const von1nach2s = zaehlung.verkehrsbeziehungen?.find(
       (v) =>
         v.strassenseite === Himmelsrichtung.S && v.von === 1 && v.nach === 2
-    ) as ExternalVerkehrsbeziehungDTO;
+    ) as ExternalVerkehrsbeziehungDto;
     expect(von1nach2s).toBeDefined();
     expect(von1nach2s?.zeitintervalle?.length).toBe(3);
     expect(von1nach2s?.zeitintervalle?.[0]).toEqual({
@@ -266,7 +266,7 @@ describe("prepareForSaveZaehlungQjs", () => {
     const von2nach1n = zaehlung.verkehrsbeziehungen?.find(
       (v) =>
         v.strassenseite === Himmelsrichtung.N && v.von === 2 && v.nach === 1
-    ) as ExternalVerkehrsbeziehungDTO;
+    ) as ExternalVerkehrsbeziehungDto;
     expect(von2nach1n).toBeDefined();
     expect(von2nach1n?.zeitintervalle?.length).toBe(3);
     expect(von2nach1n?.zeitintervalle?.[0]).toEqual({
@@ -307,7 +307,7 @@ describe("prepareForSaveZaehlungQjs", () => {
     const von2nach1s = zaehlung.verkehrsbeziehungen?.find(
       (v) =>
         v.strassenseite === Himmelsrichtung.S && v.von === 2 && v.nach === 1
-    ) as ExternalVerkehrsbeziehungDTO;
+    ) as ExternalVerkehrsbeziehungDto;
     expect(von2nach1s).toBeDefined();
     expect(von2nach1s?.zeitintervalle?.length).toBe(3);
     expect(von2nach1s?.zeitintervalle?.[0]).toEqual({

@@ -214,7 +214,7 @@
   </v-sheet>
 </template>
 <script setup lang="ts">
-import type { ExternalKnotenarmDTO } from "@/api/client";
+import type { ExternalKnotenarmDto } from "@/api/client";
 
 import { computed } from "vue";
 
@@ -232,7 +232,7 @@ const props = withDefaults(defineProps<Props>(), {
   passiveColor: "#757575",
 });
 
-const knotenarme = defineModel<Array<ExternalKnotenarmDTO>>({
+const knotenarme = defineModel<Array<ExternalKnotenarmDto>>({
   required: true,
 });
 

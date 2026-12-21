@@ -409,9 +409,9 @@
 
 <script setup lang="ts">
 import type {
-  ExternalKnotenarmDTO,
-  ExternalVerkehrsbeziehungDTO,
-  ExternalZaehlungDTO,
+  ExternalKnotenarmDto,
+  ExternalVerkehrsbeziehungDto,
+  ExternalZaehlungDto,
 } from "@/api/client";
 import type { ComputedRef, Ref } from "vue";
 
@@ -428,7 +428,7 @@ interface Props {
   showStreetnames?: boolean;
 }
 
-const zaehlung = defineModel<ExternalZaehlungDTO>("zaehlung", {
+const zaehlung = defineModel<ExternalZaehlungDto>("zaehlung", {
   required: true,
 });
 
@@ -530,8 +530,8 @@ function rotateNumberInverseFor(
   });
 }
 
-function createVerkehrsbeziehungArrowOne(): ExternalVerkehrsbeziehungDTO {
-  const verkehrsbeziehung = {} as ExternalVerkehrsbeziehungDTO;
+function createVerkehrsbeziehungArrowOne(): ExternalVerkehrsbeziehungDto {
+  const verkehrsbeziehung = {} as ExternalVerkehrsbeziehungDto;
   if (availableKnotenarmNummern.value.includes(1)) {
     verkehrsbeziehung.von = 1;
     verkehrsbeziehung.nach = 3;
@@ -555,8 +555,8 @@ function createVerkehrsbeziehungArrowOne(): ExternalVerkehrsbeziehungDTO {
   return verkehrsbeziehung;
 }
 
-function createVerkehrsbeziehungArrowTwo(): ExternalVerkehrsbeziehungDTO {
-  const verkehrsbeziehung = {} as ExternalVerkehrsbeziehungDTO;
+function createVerkehrsbeziehungArrowTwo(): ExternalVerkehrsbeziehungDto {
+  const verkehrsbeziehung = {} as ExternalVerkehrsbeziehungDto;
   if (availableKnotenarmNummern.value.includes(1)) {
     verkehrsbeziehung.von = 3;
     verkehrsbeziehung.nach = 1;
@@ -580,8 +580,8 @@ function createVerkehrsbeziehungArrowTwo(): ExternalVerkehrsbeziehungDTO {
   return verkehrsbeziehung;
 }
 
-function createVerkehrsbeziehungArrowThree(): ExternalVerkehrsbeziehungDTO {
-  const verkehrsbeziehung = {} as ExternalVerkehrsbeziehungDTO;
+function createVerkehrsbeziehungArrowThree(): ExternalVerkehrsbeziehungDto {
+  const verkehrsbeziehung = {} as ExternalVerkehrsbeziehungDto;
   if (availableKnotenarmNummern.value.includes(1)) {
     verkehrsbeziehung.von = 1;
     verkehrsbeziehung.nach = 3;
@@ -605,8 +605,8 @@ function createVerkehrsbeziehungArrowThree(): ExternalVerkehrsbeziehungDTO {
   return verkehrsbeziehung;
 }
 
-function createVerkehrsbeziehungArrowFour(): ExternalVerkehrsbeziehungDTO {
-  const verkehrsbeziehung = {} as ExternalVerkehrsbeziehungDTO;
+function createVerkehrsbeziehungArrowFour(): ExternalVerkehrsbeziehungDto {
+  const verkehrsbeziehung = {} as ExternalVerkehrsbeziehungDto;
   if (availableKnotenarmNummern.value.includes(1)) {
     verkehrsbeziehung.von = 3;
     verkehrsbeziehung.nach = 1;
@@ -715,10 +715,10 @@ function handleClickOnQuerschnittsverkehrJeStrassenseiteArrowFour() {
 }
 
 function findIndexInSelectedVerkehrsbeziehungForClickedVerkehrsbeziehung(
-  clickedVerkehrsbeziehung: ExternalVerkehrsbeziehungDTO
+  clickedVerkehrsbeziehung: ExternalVerkehrsbeziehungDto
 ) {
   return selectedVerkehrsbeziehungen.value.findIndex(
-    (verkehrsbeziehung: ExternalVerkehrsbeziehungDTO) => {
+    (verkehrsbeziehung: ExternalVerkehrsbeziehungDto) => {
       return (
         verkehrsbeziehung.von === clickedVerkehrsbeziehung.von &&
         verkehrsbeziehung.nach === clickedVerkehrsbeziehung.nach &&
@@ -822,7 +822,7 @@ function prepareStreetnames(): void {
 }
 
 function getStreetname(
-  knotenarm: ExternalKnotenarmDTO | undefined
+  knotenarm: ExternalKnotenarmDto | undefined
 ): Array<string> {
   let strasse = "";
   if (knotenarm && knotenarm.strassenname) {

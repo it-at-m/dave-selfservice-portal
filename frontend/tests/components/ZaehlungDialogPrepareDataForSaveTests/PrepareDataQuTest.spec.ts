@@ -2,7 +2,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import {
-  ExternalZaehlungDTOFromJSON,
+  ExternalZaehlungDtoFromJSON,
   Himmelsrichtung,
   Quelle,
   Status,
@@ -42,7 +42,7 @@ describe("prepareForSaveZaehlungQu", () => {
       "1;;;S;3;3;3;3;3;3;3",
       "2;;;S;4;4;4;4;4;4;4",
     ]);
-    const zaehlung = ExternalZaehlungDTOFromJSON({
+    const zaehlung = ExternalZaehlungDtoFromJSON({
       id: "1-test",
       entityVersion: 0,
       createdTime: "0",
